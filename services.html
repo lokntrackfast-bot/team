@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги и тарифы | DataFort Solutions</title>
+    <link rel="stylesheet" href="servicestyle.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Шапка -->
+    <header>
+        <div class="container header-content">
+            <a href="main.html" class="logo">DataFort</a>
+            <nav>
+                <a href="main.html">Главная</a>
+                <a href="services.html" class="active">Услуги</a>
+                <a href="order.html">Заказ</a>
+                <a href="contact.html">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <div class="container">
+        <!-- Герой секция -->
+        <section class="hero">
+            <h1>Корпоративные IT-услуги</h1>
+            <p>Полный спектр инфраструктурных решений для бизнеса любого масштаба. От выделенных серверов до комплексной IT-инфраструктуры под ключ.</p>
+        </section>
+
+        <!-- Услуги -->
+        <div class="services-grid">
+            <div class="service-card selected" onclick="selectService('dedicated')">
+                <div class="service-header">
+                    <div class="service-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <div>
+                        <div class="service-title">Выделенный сервер</div>
+                        <div class="service-price">от $199/мес</div>
+                    </div>
+                </div>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Полный root-доступ</li>
+                    <li><i class="fas fa-check"></i> Выделенные ресурсы</li>
+                    <li><i class="fas fa-check"></i> Гарантия 99.9% uptime</li>
+                </ul>
+            </div>
+
+            <div class="service-card" onclick="selectService('cloud')">
+                <div class="service-header">
+                    <div class="service-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <div>
+                        <div class="service-title">Облачный сервер</div>
+                        <div class="service-price">от $49/мес</div>
+                    </div>
+                </div>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Масштабируемость</li>
+                    <li><i class="fas fa-check"></i> Оплата по часам</li>
+                    <li><i class="fas fa-check"></i> Быстрое развертывание</li>
+                </ul>
+            </div>
+
+            <div class="service-card" onclick="selectService('colocation')">
+                <div class="service-header">
+                    <div class="service-icon">
+                        <i class="fas fa-warehouse"></i>
+                    </div>
+                    <div>
+                        <div class="service-title">Colocation</div>
+                        <div class="service-price">от $299/мес</div>
+                    </div>
+                </div>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Ваше оборудование</li>
+                    <li><i class="fas fa-check"></i> Гарантированное питание</li>
+                    <li><i class="fas fa-check"></i> Круглосуточная охрана</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Компактный конфигуратор -->
+        <div class="configurator fade-in" id="configurator">
+            <div class="config-header">
+                <div class="config-title">Настройка конфигурации</div>
+                <div class="config-navigation">
+                    <button class="nav-btn" onclick="scrollConfig(-1)">
+                        <i class="fas fa-chevron-up"></i>
+                    </button>
+                    <button class="nav-btn" onclick="scrollConfig(1)">
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Процессор -->
+            <div class="config-group">
+                <div class="group-header">
+                    <div class="group-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <div class="group-title">Процессор</div>
+                </div>
+                <div class="compact-options" id="cpu-options">
+                    <div class="compact-option" data-value="199" data-name="Intel Xeon 8-core">
+                        <div class="option-content">
+                            <div class="option-name">Intel Xeon E-2378</div>
+                            <div class="option-desc">8 ядер, 3.6GHz</div>
+                            <div class="option-price">+ $199</div>
+                        </div>
+                    </div>
+                    <div class="compact-option selected" data-value="299" data-name="Intel Xeon 16-core">
+                        <div class="option-content">
+                            <div class="option-name">Intel Xeon Silver 4314</div>
+                            <div class="option-desc">16 ядер, 2.4GHz</div>
+                            <div class="option-price">+ $299</div>
+                        </div>
+                    </div>
+                    <div class="compact-option" data-value="499" data-name="Intel Xeon 32-core">
+                        <div class="option-content">
+                            <div class="option-name">Intel Xeon Gold 6314U</div>
+                            <div class="option-desc">32 ядер, 2.3GHz</div>
+                            <div class="option-price">+ $499</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Память -->
+            <div class="config-group">
+                <div class="group-header">
+                    <div class="group-icon">
+                        <i class="fas fa-memory"></i>
+                    </div>
+                    <div class="group-title">Оперативная память</div>
+                </div>
+                <div class="compact-options" id="ram-options">
+                    <div class="compact-option" data-value="0" data-name="32 GB">
+                        <div class="option-content">
+                            <div class="option-name">32 GB DDR4</div>
+                            <div class="option-desc">Базовая конфигурация</div>
+                            <div class="option-price free">Включено</div>
+                        </div>
+                    </div>
+                    <div class="compact-option" data-value="50" data-name="64 GB">
+                        <div class="option-content">
+                            <div class="option-name">64 GB DDR4</div>
+                            <div class="option-desc">Для средних нагрузок</div>
+                            <div class="option-price">+ $50</div>
+                        </div>
+                    </div>
+                    <div class="compact-option selected" data-value="120" data-name="128 GB">
+                        <div class="option-content">
+                            <div class="option-name">128 GB DDR4</div>
+                            <div class="option-desc">Для высоких нагрузок</div>
+                            <div class="option-price">+ $120</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Накопители -->
+            <div class="config-group">
+                <div class="group-header">
+                    <div class="group-icon">
+                        <i class="fas fa-hdd"></i>
+                    </div>
+                    <div class="group-title">Накопители</div>
+                </div>
+                <div class="compact-options" id="storage-options">
+                    <div class="compact-option" data-value="0" data-name="1 TB SSD">
+                        <div class="option-content">
+                            <div class="option-name">1 TB NVMe SSD</div>
+                            <div class="option-desc">Быстрая SSD память</div>
+                            <div class="option-price free">Включено</div>
+                        </div>
+                    </div>
+                    <div class="compact-option" data-value="30" data-name="2 TB SSD">
+                        <div class="option-content">
+                            <div class="option-name">2 TB NVMe SSD</div>
+                            <div class="option-desc">Двойной объём</div>
+                            <div class="option-price">+ $30</div>
+                        </div>
+                    </div>
+                    <div class="compact-option selected" data-value="80" data-name="4 TB RAID">
+                        <div class="option-content">
+                            <div class="option-name">4 TB NVMe SSD RAID 1</div>
+                            <div class="option-desc">Надёжность и скорость</div>
+                            <div class="option-price">+ $80</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Пропускная способность -->
+            <div class="config-group">
+                <div class="group-header">
+                    <div class="group-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="group-title">Сеть</div>
+                </div>
+                <div class="compact-options" id="bandwidth-options">
+                    <div class="compact-option" data-value="0" data-name="1 Gbps">
+                        <div class="option-content">
+                            <div class="option-name">1 Gbps</div>
+                            <div class="option-desc">10 TB трафика в месяц</div>
+                            <div class="option-price free">Включено</div>
+                        </div>
+                    </div>
+                    <div class="compact-option selected" data-value="50" data-name="10 Gbps">
+                        <div class="option-content">
+                            <div class="option-name">10 Gbps</div>
+                            <div class="option-desc">Безлимитный трафик</div>
+                            <div class="option-price">+ $50</div>
+                        </div>
+                    </div>
+                    <div class="compact-option" data-value="150" data-name="40 Gbps">
+                        <div class="option-content">
+                            <div class="option-name">40 Gbps</div>
+                            <div class="option-desc">Приоритетная сеть</div>
+                            <div class="option-price">+ $150</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Период -->
+            <div class="config-group">
+                <div class="group-header">
+                    <div class="group-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="group-title">Период оплаты</div>
+                </div>
+                <div class="compact-options" id="period-options">
+                    <div class="compact-option" data-value="1" data-name="1 месяц">
+                        <div class="option-content">
+                            <div class="option-name">1 месяц</div>
+                            <div class="option-desc">Гибкость</div>
+                            <div class="option-price free">Без скидки</div>
+                        </div>
+                    </div>
+                    <div class="compact-option selected" data-value="3" data-name="3 месяца">
+                        <div class="option-content">
+                            <div class="option-name">3 месяца</div>
+                            <div class="option-desc">Экономия 5%</div>
+                            <div class="option-price" style="color: var(--accent-green);">-5%</div>
+                        </div>
+                    </div>
+                    <div class="compact-option" data-value="6" data-name="6 месяцев">
+                        <div class="option-content">
+                            <div class="option-name">6 месяцев</div>
+                            <div class="option-desc">Экономия 10%</div>
+                            <div class="option-price" style="color: var(--accent-green);">-10%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Итоговая панель -->
+        <div class="summary-panel" id="summary">
+            <div class="container summary-content">
+                <div class="summary-info">
+                    <div class="summary-total">
+                        $<span id="total-price">787</span>
+                        <span class="period">/месяц</span>
+                    </div>
+                    <div class="summary-desc">
+                        <span class="chip" id="service-chip">Выделенный сервер</span>
+                        <span id="config-desc">128GB RAM • 4TB SSD • 10Gbps</span>
+                    </div>
+                </div>
+                <button class="order-btn" onclick="placeOrder()">
+                    <i class="fas fa-shopping-cart"></i>
+                    Оформить заказ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Таблица готовых конфигураций -->
+                <h3 style="margin: 3rem 0 1.5rem;">Готовые конфигурации</h3>
+                <table class="specs-table">
+                    <thead>
+                        <tr>
+                            <th>Конфигурация</th>
+                            <th>Процессор</th>
+                            <th>Память</th>
+                            <th>Накопители</th>
+                            <th>Сеть</th>
+                            <th>Цена</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Базовый</strong><br><small>Для веб-хостинга</small></td>
+                            <td>Intel Xeon E-2378<br>8 ядер, 3.6GHz</td>
+                            <td>32 GB DDR4</td>
+                            <td>2×512 GB NVMe RAID 1</td>
+                            <td>1 Gbps, 10 TB</td>
+                            <td><strong>$199/мес</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Игровой</strong><br><small>Для игровых серверов</small></td>
+                            <td>Intel Xeon Silver 4314<br>16 ядер, 2.4GHz</td>
+                            <td>64 GB DDR4</td>
+                            <td>1 TB NVMe + 2 TB HDD</td>
+                            <td>10 Gbps, безлимит</td>
+                            <td><strong>$349/мес</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Big Data</strong><br><small>Для анализа данных</small></td>
+                            <td>AMD EPYC 7713<br>64 ядра, 2.0GHz</td>
+                            <td>256 GB DDR4</td>
+                            <td>4×2 TB NVMe RAID 10</td>
+                            <td>10 Gbps, безлимит</td>
+                            <td><strong>$899/мес</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Секция: Облачные решения -->
+        <section id="cloud" class="service-section">
+            <div class="container">
+                <h2 style="display: flex; align-items: center; gap: 1rem;">
+                    <i class="fas fa-cloud" style="color: var(--accent-cyan);"></i>
+                    Облачные решения
+                </h2>
+
+                <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                    Гибкая облачная инфраструктура с почасовой оплатой. Масштабируемые ресурсы 
+                    для динамичных проектов и бизнес-приложений.
+                </p>
+
+                <!-- Схема облачной архитектуры -->
+                <div class="architecture-diagram">
+                    <div class="diagram-node glass">
+                        <i class="fas fa-desktop" style="font-size: 2rem; margin-bottom: 1rem; color: var(--accent-blue);"></i>
+                        <h4>Виртуальные машины</h4>
+                        <p>vCPU, RAM, SSD</p>
+                        <small>От $0.02/час</small>
+                    </div>
+                    <div class="diagram-node glass">
+                        <i class="fas fa-database" style="font-size: 2rem; margin-bottom: 1rem; color: var(--accent-purple);"></i>
+                        <h4>Объектное хранилище</h4>
+                        <p>S3-совместимое</p>
+                        <small>От $0.01/GB</small>
+                    </div>
+                    <div class="diagram-node glass">
+                        <i class="fas fa-network-wired" style="font-size: 2rem; margin-bottom: 1rem; color: var(--accent-cyan);"></i>
+                        <h4>Балансировщики</h4>
+                        <p>Load Balancers</p>
+                        <small>От $10/мес</small>
+                    </div>
+                </div>
+
+                <!-- Таблица облачных тарифов -->
+                <h3 style="margin: 3rem 0 1.5rem;">Конфигурации виртуальных машин</h3>
+                <table class="specs-table">
+                    <thead>
+                        <tr>
+                            <th>Тип</th>
+                            <th>vCPU</th>
+                            <th>Память</th>
+                            <th>SSD</th>
+                            <th>Трафик</th>
+                            <th>Цена в час</th>
+                            <th>Цена в месяц</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Cloud Basic</td>
+                            <td>2 ядра</td>
+                            <td>4 GB</td>
+                            <td>50 GB</td>
+                            <td>1 TB</td>
+                            <td>$0.02</td>
+                            <td>$14</td>
+                        </tr>
+                        <tr>
+                            <td>Cloud Pro</td>
+                            <td>4 ядра</td>
+                            <td>8 GB</td>
+                            <td>100 GB</td>
+                            <td>2 TB</td>
+                            <td>$0.04</td>
+                            <td>$29</td>
+                        </tr>
+                        <tr>
+                            <td>Cloud Business</td>
+                            <td>8 ядра</td>
+                            <td>16 GB</td>
+                            <td>200 GB</td>
+                            <td>5 TB</td>
+                            <td>$0.08</td>
+                            <td>$58</td>
+                        </tr>
+                        <tr>
+                            <td>Cloud Enterprise</td>
+                            <td>16 ядер</td>
+                            <td>32 GB</td>
+                            <td>400 GB</td>
+                            <td>10 TB</td>
+                            <td>$0.16</td>
+                            <td>$115</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Секция: Colocation -->
+        <section id="colocation" class="service-section">
+            <div class="container">
+                <h2 style="display: flex; align-items: center; gap: 1rem;">
+                    <i class="fas fa-warehouse" style="color: var(--accent-purple);"></i>
+                    Размещение оборудования (Colocation)
+                </h2>
+
+                <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                    Размещение вашего серверного оборудования в дата-центрах уровня Tier III. 
+                    Наша инфраструктура — ваш контроль над железом.
+                </p>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 2rem 0;">
+                    <div class="glass" style="padding: 1.5rem;">
+                        <h4 style="margin-bottom: 1rem;">1U Серверная стойка</h4>
+                        <div style="color: var(--accent-blue); font-size: 2rem; margin-bottom: 1rem;">$99<span style="font-size: 1rem; color: var(--text-secondary);">/месяц</span></div>
+                        <ul style="list-style: none; color: var(--text-secondary);">
+                            <li>✓ 1U место в стойке</li>
+                            <li>✓ 1A питание</li>
+                            <li>✓ 1 Gbps порт</li>
+                            <li>✓ 1 TB трафика</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="glass" style="padding: 1.5rem; border: 2px solid var(--accent-blue);">
+                        <div style="background: var(--accent-blue); color: white; display: inline-block; padding: 0.25rem 1rem; border-radius: 20px; margin-bottom: 1rem;">Популярно</div>
+                        <h4 style="margin-bottom: 1rem;">Полная стойка 42U</h4>
+                        <div style="color: var(--accent-blue); font-size: 2rem; margin-bottom: 1rem;">$599<span style="font-size: 1rem; color: var(--text-secondary);">/месяц</span></div>
+                        <ul style="list-style: none; color: var(--text-secondary);">
+                            <li>✓ Вся стойка 42U</li>
+                            <li>✓ 4.4kW питание</li>
+                            <li>✓ 10 Gbps порт</li>
+                            <li>✓ Безлимитный трафик</li>
+                            <li>✓ KVM over IP</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="glass" style="padding: 1.5rem;">
+                        <h4 style="margin-bottom: 1rem;">Выделенный шкаф</h4>
+                        <div style="color: var(--accent-blue); font-size: 2rem; margin-bottom: 1rem;">$1,299<span style="font-size: 1rem; color: var(--text-secondary);">/месяц</span></div>
+                        <ul style="list-style: none; color: var(--text-secondary);">
+                            <li>✓ Закрытый шкаф</li>
+                            <li>✓ 8.8kW питание</li>
+                            <li>✓ 2×10 Gbps порта</li>
+                            <li>✓ Индивидуальное охлаждение</li>
+                            <li>✓ Биометрический доступ</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Технические требования -->
+                <div class="glass" style="padding: 2rem; margin-top: 2rem;">
+                    <h4 style="margin-bottom: 1rem;">Технические требования и инфраструктура</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                        <div>
+                            <strong>Электропитание</strong>
+                            <p style="color: var(--text-secondary); font-size: 0.875rem; margin-top: 0.5rem;">2N+1 избыточность, UPS, дизельные генераторы</p>
+                        </div>
+                        <div>
+                            <strong>Охлаждение</strong>
+                            <p style="color: var(--text-secondary); font-size: 0.875rem; margin-top: 0.5rem;">Система N+1, температура 22±2°C</p>
+                        </div>
+                        <div>
+                            <strong>Сеть</strong>
+                            <p style="color: var(--text-secondary); font-size: 0.875rem; margin-top: 0.5rem;">10+ операторов, BGP, Anycast</p>
+                        </div>
+                        <div>
+                            <strong>Безопасность</strong>
+                            <p style="color: var(--text-secondary); font-size: 0.875rem; margin-top: 0.5rem;">Видеонаблюдение, охрана 24/7, биометрия</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция: Кибербезопасность -->
+        <section id="security" class="service-section">
+            <div class="container">
+                <h2 style="display: flex; align-items: center; gap: 1rem;">
+                    <i class="fas fa-shield-alt" style="color: #10b981;"></i>
+                    Кибербезопасность
+                </h2>
+
+                <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                    Комплексная защита инфраструктуры от современных киберугроз. 
+                    DDoS-защита, WAF, мониторинг и управление уязвимостями.
+                </p>
+
+                <div class="security-features">
+                    <div class="security-card glass">
+                        <h4>DDoS Protection</h4>
+                        <p style="color: var(--text-secondary); margin: 0.5rem 0;">Защита от распределенных атак до 40 Gbps</p>
+                        <div style="color: var(--accent-blue); font-weight: 600;">От $99/мес</div>
+                    </div>
+                    
+                    <div class="security-card glass">
+                        <h4>Web Application Firewall</h4>
+                        <p style="color: var(--text-secondary); margin: 0.5rem 0;">Защита веб-приложений от OWASP Top 10</p>
+                        <div style="color: var(--accent-blue); font-weight: 600;">От $149/мес</div>
+                    </div>
+                    
+                    <div class="security-card glass">
+                        <h4>Security Monitoring</h4>
+                        <p style="color: var(--text-secondary); margin: 0.5rem 0;">Круглосуточный мониторинг и SIEM</p>
+                        <div style="color: var(--accent-blue); font-weight: 600;">От $299/мес</div>
+                    </div>
+                    
+                    <div class="security-card glass">
+                        <h4>Penetration Testing</h4>
+                        <p style="color: var(--text-secondary); margin: 0.5rem 0;">Тестирование на проникновение</p>
+                        <div style="color: var(--accent-blue); font-weight: 600;">От $1,999/тест</div>
+                    </div>
+                </div>
+
+                <!-- Таблица уровней защиты -->
+                <h3 style="margin: 3rem 0 1.5rem;">Уровни DDoS-защиты</h3>
+                <table class="specs-table">
+                    <thead>
+                        <tr>
+                            <th>Пакет</th>
+                            <th>Пропускная способность</th>
+                            <th>Максимальная защита</th>
+                            <th>Время реакции</th>
+                            <th>Аналитики 24/7</th>
+                            <th>Цена</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Basic</td>
+                            <td>10 Gbps</td>
+                            <td>20 Gbps</td>
+                            <td>5 минут</td>
+                            <td>✓</td>
+                            <td>$99/мес</td>
+                        </tr>
+                        <tr>
+                            <td>Business</td>
+                            <td>20 Gbps</td>
+                            <td>40 Gbps</td>
+                            <td>2 минуты</td>
+                            <td>✓</td>
+                            <td>$199/мес</td>
+                        </tr>
+                        <tr>
+                            <td>Enterprise</td>
+                            <td>40 Gbps</td>
+                            <td>100 Gbps</td>
+                            <td>30 секунд</td>
+                            <td>✓✓</td>
+                            <td>$499/мес</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Секция: IT-инфраструктура -->
+        <section id="infrastructure" class="service-section">
+            <div class="container">
+                <h2 style="display: flex; align-items: center; gap: 1rem;">
+                    <i class="fas fa-sitemap" style="color: var(--accent-purple);"></i>
+                    IT-инфраструктура под ключ
+                </h2>
+
+                <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                    Полный цикл проектирования, развертывания и поддержки корпоративной 
+                    IT-инфраструктуры. От концепции до готового решения.
+                </p>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 2rem 0;">
+                    <div class="glass" style="padding: 2rem;">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                            <div style="background: rgba(59, 130, 246, 0.2); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <span style="font-weight: 800;">1</span>
+                            </div>
+                            <h4>Проектирование</h4>
+                        </div>
+                        <p style="color: var(--text-secondary);">Анализ требований, проектирование архитектуры, выбор технологий</p>
+                    </div>
+                    
+                    <div class="glass" style="padding: 2rem;">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                            <div style="background: rgba(139, 92, 246, 0.2); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <span style="font-weight: 800;">2</span>
+                            </div>
+                            <h4>Развертывание</h4>
+                        </div>
+                        <p style="color: var(--text-secondary);">Поставка оборудования, монтаж, настройка, миграция данных</p>
+                    </div>
+                    
+                    <div class="glass" style="padding: 2rem;">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                            <div style="background: rgba(6, 182, 212, 0.2); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <span style="font-weight: 800;">3</span>
+                            </div>
+                            <h4>Поддержка</h4>
+                        </div>
+                        <p style="color: var(--text-secondary);">Круглосуточный мониторинг, обновления, техническая поддержка 24/7</p>
+                    </div>
+                </div>
+
+                <!-- CTA -->
+                <div style="text-align: center; margin-top: 3rem;">
+                    <h3 style="margin-bottom: 1rem;">Готовы обсудить ваш проект?</h3>
+                    <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 2rem;">
+                        Наши архитекторы проведут бесплатный аудит вашей текущей инфраструктуры 
+                        и предложат оптимальное решение.
+                    </p>
+                    <a href="contact.html" class="btn btn-primary">
+                        <i class="fas fa-calendar-check"></i> Заказать консультацию
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer style="background: var(--bg-secondary); padding: 4rem 0 2rem; margin-top: 4rem;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-bottom: 3rem;">
+                <div>
+                    <h4 style="margin-bottom: 1.5rem; font-size: 1.125rem;">DataFort Solutions</h4>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                        Корпоративные IT-решения и инфраструктура с 2010 года.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 style="margin-bottom: 1.5rem; font-size: 1.125rem;">Услуги</h4>
+                    <ul style="list-style: none;">
+                        <li><a href="#servers" style="color: var(--text-secondary); text-decoration: none;">Выделенные серверы</a></li>
+                        <li><a href="#cloud" style="color: var(--text-secondary); text-decoration: none;">Облачные решения</a></li>
+                        <li><a href="#colocation" style="color: var(--text-secondary); text-decoration: none;">Colocation</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 style="margin-bottom: 1.5rem; font-size: 1.125rem;">Компания</h4>
+                    <ul style="list-style: none;">
+                        <li><a href="about.html" style="color: var(--text-secondary); text-decoration: none;">О компании</a></li>
+                        <li><a href="contact.html" style="color: var(--text-secondary); text-decoration: none;">Контакты</a></li>
+                        <li><a href="baseknow.html" style="color: var(--text-secondary); text-decoration: none;">База знаний</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 style="margin-bottom: 1.5rem; font-size: 1.125rem;">Контакты</h4>
+                    <ul style="list-style: none;">
+                        <li><a href="tel:+78001234567" style="color: var(--text-secondary); text-decoration: none;">8 (800) 123-45-67</a></li>
+                        <li><a href="mailto:sales@datafort.solutions" style="color: var(--text-secondary); text-decoration: none;">sales@datafort.solutions</a></li>
+                        <li><a href="support.html" style="color: var(--text-secondary); text-decoration: none;">Техподдержка</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="text-align: center; padding-top: 2rem; border-top: 1px solid var(--border-color); color: var(--text-muted);">
+                <p>&copy; 2010-2024 DataFort Solutions. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ========== ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ ==========
+        const config = {
+            service: 'dedicated',
+            cpu: '299',
+            ram: '120',
+            storage: '80',
+            bandwidth: '50',
+            period: '3'
+        };
+
+        const basePrices = {
+            dedicated: 499,
+            cloud: 199,
+            colocation: 299
+        };
+
+        const serviceNames = {
+            dedicated: 'Выделенный сервер',
+            cloud: 'Облачный сервер',
+            colocation: 'Colocation'
+        };
+
+        const serviceChips = {
+            dedicated: 'Выделенный',
+            cloud: 'Облачный',
+            colocation: 'Colocation'
+        };
+
+        // ========== ИНИЦИАЛИЗАЦИЯ ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Страница загружена');
+            
+            // Инициализируем обработчики
+            initEventListeners();
+            
+            // Обновляем итоговую сумму
+            updateTotal();
+            
+            // Прокручиваем к конфигуратору
+            document.getElementById('configurator').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'nearest'
+            });
+        });
+
+        // ========== ВЫБОР УСЛУГИ ==========
+        function selectService(serviceType) {
+            console.log('Выбрана услуга:', serviceType);
+            
+            // Обновляем визуальный выбор
+            document.querySelectorAll('.service-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+            
+            // Сохраняем выбор
+            config.service = serviceType;
+            
+            // Обновляем итог
+            updateTotal();
+            
+            // Обновляем чип услуги
+            document.getElementById('service-chip').textContent = serviceChips[serviceType];
+        }
+
+        // ========== ИНИЦИАЛИЗАЦИЯ ОБРАБОТЧИКОВ ==========
+        function initEventListeners() {
+            // Обработчики для всех опций конфигурации
+            ['cpu', 'ram', 'storage', 'bandwidth', 'period'].forEach(group => {
+                const options = document.getElementById(`${group}-options`);
+                if (options) {
+                    options.addEventListener('click', function(e) {
+                        const option = e.target.closest('.compact-option');
+                        if (option) {
+                            // Удаляем выделение у всех опций в группе
+                            this.querySelectorAll('.compact-option').forEach(opt => {
+                                opt.classList.remove('selected');
+                            });
+                            
+                            // Выделяем выбранную опцию
+                            option.classList.add('selected');
+                            
+                            // Сохраняем значение
+                            config[group] = option.dataset.value;
+                            
+                            // Обновляем итог
+                            updateTotal();
+                        }
+                    });
+                }
+            });
+        }
+
+        // ========== РАСЧЕТ ИТОГОВОЙ СУММЫ ==========
+        function updateTotal() {
+            // Получаем цены
+            const basePrice = basePrices[config.service] || 0;
+            const cpuPrice = parseInt(config.cpu) || 0;
+            const ramPrice = parseInt(config.ram) || 0;
+            const storagePrice = parseInt(config.storage) || 0;
+            const bandwidthPrice = parseInt(config.bandwidth) || 0;
+            
+            // Сумма компонентов
+            const subtotal = basePrice + cpuPrice + ramPrice + storagePrice + bandwidthPrice;
+            
+            // Скидка за период
+            let discount = 0;
+            if (config.period === '3') discount = 5;
+            if (config.period === '6') discount = 10;
+            if (config.period === '12') discount = 15;
+            
+            const discountAmount = subtotal * discount / 100;
+            const monthlyTotal = Math.round(subtotal - discountAmount);
+            
+            // Обновляем отображение
+            document.getElementById('total-price').textContent = monthlyTotal;
+            
+            // Обновляем описание конфигурации
+            updateConfigDescription();
+            
+            console.log('Итого:', monthlyTotal, 'USD/мес');
+        }
+
+        // ========== ОБНОВЛЕНИЕ ОПИСАНИЯ КОНФИГУРАЦИИ ==========
+        function updateConfigDescription() {
+            const ramName = document.querySelector('#ram-options .compact-option.selected').dataset.name;
+            const storageName = document.querySelector('#storage-options .compact-option.selected').dataset.name;
+            const bandwidthName = document.querySelector('#bandwidth-options .compact-option.selected').dataset.name;
+            
+            const description = `${ramName} • ${storageName} • ${bandwidthName}`;
+            document.getElementById('config-desc').textContent = description;
+        }
+
+        // ========== ПРОКРУТКА КОНФИГУРАТОРА ==========
+        function scrollConfig(direction) {
+            const configGroups = document.querySelectorAll('.config-group');
+            let currentIndex = -1;
+            
+            // Находим текущую видимую группу
+            configGroups.forEach((group, index) => {
+                const rect = group.getBoundingClientRect();
+                if (rect.top >= 0 && rect.top <= window.innerHeight / 2) {
+                    currentIndex = index;
+                }
+            });
+            
+            // Определяем следующую группу
+            let nextIndex = currentIndex + direction;
+            if (nextIndex < 0) nextIndex = 0;
+            if (nextIndex >= configGroups.length) nextIndex = configGroups.length - 1;
+            
+            // Прокручиваем к группе
+            configGroups[nextIndex].scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'center'
+            });
+        }
+
+        // ========== ОФОРМЛЕНИЕ ЗАКАЗА ==========
+        function placeOrder() {
+            console.log('Оформление заказа...', config);
+            
+            // Собираем названия выбранных опций
+            const cpuName = document.querySelector('#cpu-options .compact-option.selected').dataset.name;
+            const ramName = document.querySelector('#ram-options .compact-option.selected').dataset.name;
+            const storageName = document.querySelector('#storage-options .compact-option.selected').dataset.name;
+            const bandwidthName = document.querySelector('#bandwidth-options .compact-option.selected').dataset.name;
+            const periodName = document.querySelector('#period-options .compact-option.selected').dataset.name;
+            
+            // Формируем URL с параметрами
+            const params = new URLSearchParams();
+            params.append('service', config.service);
+            params.append('cpu', config.cpu);
+            params.append('ram', config.ram);
+            params.append('storage', config.storage);
+            params.append('bandwidth', config.bandwidth);
+            params.append('period', config.period);
+            params.append('cpuName', cpuName);
+            params.append('ramName', ramName);
+            params.append('storageName', storageName);
+            params.append('bandwidthName', bandwidthName);
+            params.append('periodName', periodName);
+            
+            const url = `order.html?${params.toString()}`;
+            
+            console.log('Переход по URL:', url);
+            
+            // Переходим на страницу заказа
+            window.location.href = url;
+        }
+    </script>
+    </body>
+</html>

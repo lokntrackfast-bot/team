@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформление заказа | DataFort</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #111827;
+            --bg-glass: rgba(30, 41, 59, 0.7);
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.3);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.05) 0%, transparent 20%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-link.active {
+            color: var(--accent-blue);
+        }
+
+        .nav-link.active:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-cyan));
+            border-radius: 2px;
+        }
+
+        .btn-account {
+            padding: 0.5rem 1.5rem;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .btn-account:hover {
+            border-color: var(--accent-blue);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 3rem 0;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Order Card */
+        .order-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .order-header {
+            background: linear-gradient(135deg, 
+                rgba(59, 130, 246, 0.2) 0%, 
+                rgba(139, 92, 246, 0.2) 100%);
+            padding: 2.5rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .order-header:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><path d="M0,0 L100,100 M100,0 L0,100" stroke="rgba(59,130,246,0.1)" stroke-width="1"/></svg>');
+            opacity: 0.3;
+        }
+
+        .order-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .order-type {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .order-content {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 2rem;
+            padding: 2.5rem;
+        }
+
+        @media (max-width: 992px) {
+            .order-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Tariff Info */
+        .tariff-info {
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .tariff-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .tariff-name {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, var(--text-primary), var(--text-secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .tariff-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .price-display {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .price-display:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(to right, var(--accent-cyan), var(--accent-blue));
+        }
+
+        .price-amount {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--accent-cyan);
+            line-height: 1;
+            text-shadow: 0 0 30px rgba(6, 182, 212, 0.3);
+        }
+
+        .price-period {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .feature-icon {
+            color: var(--accent-green);
+            margin-right: 1rem;
+            font-size: 1.2rem;
+            margin-top: 0.25rem;
+        }
+
+        .feature-text {
+            flex: 1;
+            color: var(--text-secondary);
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .spec-item {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .spec-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .spec-value {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+        }
+
+        /* Form */
+        .form-container {
+            padding: 0.5rem;
+        }
+
+        .form-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, var(--text-primary), var(--text-secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .form-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-control::placeholder {
+            color: var(--text-muted);
+        }
+
+        .period-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .period-option {
+            padding: 1.5rem 1rem;
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .period-option:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+
+        .period-option.selected {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+            border-color: var(--accent-blue);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .period-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .period-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            margin-bottom: 0.25rem;
+        }
+
+        .period-discount {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .total-summary {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .total-summary:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(to right, var(--accent-purple), var(--accent-blue));
+        }
+
+        .total-label {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .total-amount {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--accent-cyan);
+            margin-bottom: 0.25rem;
+            text-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+        }
+
+        .total-period {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: white;
+            box-shadow: var(--shadow-glow);
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-icon {
+            margin-right: 10px;
+        }
+
+        /* Express Notice */
+        .express-notice {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            color: var(--text-primary);
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        /* Loading State */
+        .loading {
+            text-align: center;
+            padding: 5rem 0;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            border: 3px solid var(--border-color);
+            border-radius: 50%;
+            border-top-color: var(--accent-blue);
+            animation: spin 1s linear infinite;
+            margin-bottom: 1.5rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading h3 {
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .loading p {
+            color: var(--text-secondary);
+        }
+
+        /* Error State */
+        .error-state {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 3rem 2rem;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .error-icon {
+            font-size: 4rem;
+            color: #ef4444;
+            margin-bottom: 1.5rem;
+        }
+
+        .error-state h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .error-state p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        /* Success State */
+        .success-state {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 4rem 2rem;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            color: var(--accent-green);
+            margin-bottom: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .order-id {
+            display: inline-block;
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid var(--border-color);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin: 1.5rem 0;
+            color: var(--accent-cyan);
+            font-family: monospace;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-bottom: 0.75rem;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .footer-link:hover {
+            color: var(--text-primary);
+        }
+
+        .footer-contact {
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .page-title {
+                font-size: 2.5rem;
+            }
+            
+            .period-selector {
+                grid-template-columns: 1fr;
+            }
+            
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .order-content {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .order-header h2 {
+                font-size: 2rem;
+            }
+            
+            .price-amount {
+                font-size: 3rem;
+            }
+            
+            .total-amount {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-server logo-icon"></i>
+                    <span class="logo-text">CloudHost</span>
+                </a>
+                
+                <nav class="nav-links">
+                    <a href="main.html" class="nav-link">Главная</a>
+                    <a href="pricing.html" class="nav-link">Тарифы</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">Оформление заказа</h1>
+                <p class="page-subtitle">Выберите период оплаты и заполните данные для активации тарифа</p>
+            </div>
+            
+            <div id="orderContent">
+                <div class="loading">
+                    <div class="loading-spinner"></div>
+                    <h3>Загрузка конфигурации тарифа</h3>
+                    <p>Определяем параметры вашего заказа...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h3 class="footer-title">CloudHost</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Высокопроизводительная облачная инфраструктура для бизнеса</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="#" style="color: var(--text-secondary); font-size: 1.2rem; transition: var(--transition);">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="#" style="color: var(--text-secondary); font-size: 1.2rem; transition: var(--transition);">
+                            <i class="fab fa-vk"></i>
+                        </a>
+                        <a href="#" style="color: var(--text-secondary); font-size: 1.2rem; transition: var(--transition);">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">Услуги</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Облачный хостинг</a></li>
+                        <li><a href="#" class="footer-link">Выделенные серверы</a></li>
+                        <li><a href="#" class="footer-link">DDoS защита</a></li>
+                        <li><a href="#" class="footer-link">Резервное копирование</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">Поддержка</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Техническая поддержка</a></li>
+                        <li><a href="#" class="footer-link">База знаний</a></li>
+                        <li><a href="#" class="footer-link">Сообщить о проблеме</a></li>
+                        <li><a href="#" class="footer-link">Статус серверов</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">Контакты</h3>
+                    <div class="footer-contact">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Москва, ул. Технологическая, 42</span>
+                    </div>
+                    <div class="footer-contact">
+                        <i class="fas fa-phone"></i>
+                        <span>+7 (999) 123-45-67</span>
+                    </div>
+                    <div class="footer-contact">
+                        <i class="fas fa-envelope"></i>
+                        <span>support@cloudhost.ru</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 CloudHost. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Конфигурации тарифов в стиле темной темы
+        const tariffConfigs = {
+            base: {
+                name: "Базовый",
+                description: "Оптимальное решение для стартапов и небольших проектов с базовыми требованиями к производительности",
+                price: 199,
+                features: [
+                    "Выделенный сервер Intel Xeon E-2378 (8 ядер)",
+                    "32 GB оперативной памяти DDR4 ECC",
+                    "1 TB NVMe SSD хранилища Enterprise класса",
+                    "10 TB трафика с портом 1 Gbps",
+                    "Базовая DDoS защита до 10 Gbps",
+                    "Еженедельные бэкапы данных",
+                    "Техническая поддержка 24/7",
+                    "Панель управления cPanel Pro"
+                ],
+                specs: {
+                    "Процессор": "8 ядер Intel Xeon",
+                    "Оперативная память": "32 GB DDR4 ECC",
+                    "Хранилище": "1 TB NVMe SSD",
+                    "Трафик": "10 TB / месяц",
+                    "Порт": "1 Gbps",
+                    "DDoS защита": "до 10 Gbps",
+                    "Бэкапы": "Еженедельные",
+                    "Панель управления": "cPanel Pro"
+                },
+                color: "#3b82f6"
+            },
+            business: {
+                name: "Бизнес",
+                description: "Мощная инфраструктура для среднего и крупного бизнеса с требованиями высокой доступности",
+                price: 499,
+                features: [
+                    "3 выделенных сервера Intel Xeon Gold (16 ядер каждый)",
+                    "128 GB оперативной памяти DDR4 ECC на сервер",
+                    "4 TB NVMe SSD в конфигурации RAID 10",
+                    "Безлимитный трафик с портом 10 Gbps",
+                    "Полная DDoS защита L3-L7 (20 Gbps)",
+                    "Ежедневные бэкапы с хранением 30 дней",
+                    "Бесплатная миграция с текущего хостинга",
+                    "Выделенный менеджер проекта",
+                    "Приоритетная поддержка SLA 15 мин",
+                    "Мониторинг инфраструктуры 24/7"
+                ],
+                specs: {
+                    "Серверы": "3 выделенных",
+                    "Процессор": "16 ядер Intel Xeon Gold",
+                    "Оперативная память": "128 GB (на сервер)",
+                    "Хранилище": "4 TB NVMe RAID 10",
+                    "Трафик": "Безлимитный",
+                    "Порт": "10 Gbps",
+                    "DDoS защита": "20 Gbps L3-L7",
+                    "Бэкапы": "Ежедневные (30 дней)",
+                    "Миграция": "Бесплатно",
+                    "Поддержка": "SLA 15 мин"
+                },
+                color: "#8b5cf6"
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Получаем параметры из URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const tariff = urlParams.get('tariff') || 'base';
+            const orderType = urlParams.get('type') || 'normal';
+            const isExpress = orderType === 'express';
+            
+            // Определяем конфигурацию тарифа
+            const config = tariffConfigs[tariff];
+            
+            if (!config) {
+                showError("Выбранный тариф не найден");
+                return;
+            }
+            
+            // Рассчитываем цены для разных периодов
+            const monthlyPrice = config.price;
+            const yearlyPrice = monthlyPrice * 12 * 0.8; // 20% скидка
+            const twoYearPrice = monthlyPrice * 24 * 0.7; // 30% скидка
+            
+            // Имитируем небольшую задержку для лучшего UX
+            setTimeout(() => {
+                renderOrderPage(config, isExpress, monthlyPrice, yearlyPrice, twoYearPrice);
+            }, 800);
+        });
+        
+        function renderOrderPage(config, isExpress, monthlyPrice, yearlyPrice, twoYearPrice) {
+            const orderContent = document.getElementById('orderContent');
+            
+            orderContent.innerHTML = `
+                <div class="order-card">
+                    <div class="order-header">
+                        <h2>${config.name} тариф</h2>
+                        <p>${config.description}</p>
+                        <div class="order-type">
+                            ${isExpress ? '⚡ Экспресс-активация' : 'Стандартное оформление'}
+                        </div>
+                    </div>
+                    
+                    <div class="order-content">
+                        <!-- Левая колонка: Информация о тарифе -->
+                        <div class="tariff-info">
+                            <div class="tariff-badge" style="background: linear-gradient(135deg, ${config.color}, var(--accent-purple))">
+                                ${config.name}
+                            </div>
+                            <h3 class="tariff-name">${config.name}</h3>
+                            <p class="tariff-description">${config.description}</p>
+                            
+                            <div class="price-display">
+                                <div class="price-amount">$${monthlyPrice}</div>
+                                <div class="price-period">в месяц</div>
+                            </div>
+                            
+                            ${isExpress ? `
+                            <div class="express-notice">
+                                <i class="fas fa-bolt" style="margin-right: 10px;"></i>
+                                <strong>Экспресс-активация:</strong> Ваш заказ будет обработан в течение 1 часа
+                            </div>` : ''}
+                            
+                            <h4 style="margin: 2rem 0 1rem; font-weight: 600; color: var(--text-primary);">Включенные возможности:</h4>
+                            <ul class="features-list">
+                                ${config.features.map(feature => `
+                                    <li class="feature-item">
+                                        <i class="fas fa-check-circle feature-icon"></i>
+                                        <span class="feature-text">${feature}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                            
+                            <h4 style="margin: 2rem 0 1rem; font-weight: 600; color: var(--text-primary);">Технические характеристики:</h4>
+                            <div class="specs-grid">
+                                ${Object.entries(config.specs).map(([key, value]) => `
+                                    <div class="spec-item">
+                                        <div class="spec-label">${key}</div>
+                                        <div class="spec-value">${value}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <!-- Правая колонка: Форма заказа -->
+                        <div class="form-container">
+                            <h3 class="form-title">Оформление заказа</h3>
+                            <p class="form-subtitle">Заполните форму для активации тарифа</p>
+                            
+                            <form id="orderForm">
+                                <div class="form-group">
+                                    <label class="form-label">Период оплаты</label>
+                                    <div class="period-selector">
+                                        <div class="period-option selected" data-period="monthly" data-price="${monthlyPrice}">
+                                            <div class="period-name">Ежемесячно</div>
+                                            <div class="period-price">$${monthlyPrice}</div>
+                                            <div class="period-discount">ежемесячная оплата</div>
+                                        </div>
+                                        <div class="period-option" data-period="yearly" data-price="${yearlyPrice}">
+                                            <div class="period-name">Год</div>
+                                            <div class="period-price">$${yearlyPrice.toFixed(0)}</div>
+                                            <div class="period-discount">экономия 20%</div>
+                                        </div>
+                                        <div class="period-option" data-period="2years" data-price="${twoYearPrice}">
+                                            <div class="period-name">2 года</div>
+                                            <div class="period-price">$${twoYearPrice.toFixed(0)}</div>
+                                            <div class="period-discount">экономия 30%</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="total-summary">
+                                    <div class="total-label">Итого к оплате:</div>
+                                    <div class="total-amount">$${monthlyPrice}</div>
+                                    <div class="total-period">ежемесячно</div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Контактные данные</label>
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                                        <div>
+                                            <input type="text" class="form-control" placeholder="Имя" required>
+                                        </div>
+                                        <div>
+                                            <input type="text" class="form-control" placeholder="Фамилия" required>
+                                        </div>
+                                    </div>
+                                    <input type="email" class="form-control" placeholder="Email" required style="margin-bottom: 1rem;">
+                                    <input type="tel" class="form-control" placeholder="Телефон" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Доменное имя (опционально)</label>
+                                    <div style="display: flex; gap: 1rem;">
+                                        <input type="text" class="form-control" placeholder="example" style="flex: 2;">
+                                        <select class="form-control" style="flex: 1;">
+                                            <option>.com</option>
+                                            <option>.ru</option>
+                                            <option>.net</option>
+                                            <option>.org</option>
+                                            <option>.io</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Дополнительные пожелания</label>
+                                    <textarea class="form-control" rows="3" placeholder="Особые требования, вопросы, пожелания..."></textarea>
+                                </div>
+                                
+                                <div class="form-group" style="margin-top: 2rem;">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-shopping-cart btn-icon"></i>
+                                        ${isExpress ? 'Оформить экспресс-заказ' : 'Оформить заказ'}
+                                    </button>
+                                </div>
+                                
+                                <p style="text-align: center; color: var(--text-muted); font-size: 0.875rem; margin-top: 1.5rem;">
+                                    Нажимая кнопку, вы соглашаетесь с условиями 
+                                    <a href="#" style="color: var(--accent-blue); text-decoration: none;">публичной оферты</a>
+                                </p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Инициализируем обработчики событий
+            initEventHandlers(config, isExpress, monthlyPrice, yearlyPrice, twoYearPrice);
+        }
+        
+        function initEventHandlers(config, isExpress, monthlyPrice, yearlyPrice, twoYearPrice) {
+            // Обработчик выбора периода
+            document.querySelectorAll('.period-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.period-option').forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                    
+                    const period = this.dataset.period;
+                    const price = parseFloat(this.dataset.price);
+                    
+                    updatePriceDisplay(period, price);
+                });
+            });
+            
+            // Обработчик формы
+            document.getElementById('orderForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                submitOrder(config, isExpress);
+            });
+        }
+        
+        function updatePriceDisplay(period, price) {
+            const totalAmount = document.querySelector('.total-amount');
+            const totalPeriod = document.querySelector('.total-period');
+            
+            if (period === 'monthly') {
+                totalAmount.textContent = `$${price}`;
+                totalPeriod.textContent = 'ежемесячно';
+            } else if (period === 'yearly') {
+                totalAmount.textContent = `$${price.toFixed(0)}`;
+                totalPeriod.textContent = `за год (экономия 20%)`;
+            } else {
+                totalAmount.textContent = `$${price.toFixed(0)}`;
+                totalPeriod.textContent = `за 2 года (экономия 30%)`;
+            }
+        }
+        
+        function submitOrder(config, isExpress) {
+            const form = document.getElementById('orderForm');
+            const formData = new FormData(form);
+            const customerData = {
+                name: form.querySelector('input[placeholder="Имя"]').value + ' ' + 
+                      form.querySelector('input[placeholder="Фамилия"]').value,
+                email: form.querySelector('input[type="email"]').value,
+                phone: form.querySelector('input[type="tel"]').value,
+                domain: form.querySelector('input[placeholder="example"]').value + 
+                       form.querySelector('select').value
+            };
+            
+            const orderData = {
+                tariff: config.name,
+                price: config.price,
+                isExpress: isExpress,
+                customer: customerData,
+                orderId: 'ORD-' + Date.now().toString().slice(-6) + '-' + 
+                        Math.random().toString(36).substr(2, 5).toUpperCase(),
+                date: new Date().toLocaleString('ru-RU', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })
+            };
+            
+            // Сохраняем заказ
+            const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            orders.push(orderData);
+            localStorage.setItem('orders', JSON.stringify(orderData));
+            
+            // Показываем сообщение об успехе
+            showSuccess(orderData);
+        }
+        
+        function showSuccess(orderData) {
+            const orderContent = document.getElementById('orderContent');
+            orderContent.innerHTML = `
+                <div class="success-state">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem; color: var(--text-primary);">Заказ успешно оформлен!</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 1.1rem;">
+                        Спасибо за ваш заказ. Мы свяжемся с вами в ближайшее время.
+                    </p>
+                    
+                    <div class="order-id">${orderData.orderId}</div>
+                    
+                    <div style="background: rgba(30, 41, 59, 0.5); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin: 2rem 0; text-align: left;">
+                        <h3 style="margin-bottom: 1.5rem; font-weight: 600; color: var(--text-primary);">Детали заказа:</h3>
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                            <div style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">Тариф:</strong> ${orderData.tariff}</div>
+                            <div style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">Тип заказа:</strong> ${orderData.isExpress ? 'Экспресс' : 'Стандартный'}</div>
+                            <div style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">Сумма:</strong> $${orderData.price}/мес</div>
+                            <div style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">Дата:</strong> ${orderData.date}</div>
+                            <div style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">Клиент:</strong> ${orderData.customer.name}</div>
+                            <div style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">Email:</strong> ${orderData.customer.email}</div>
+                        </div>
+                    </div>
+                    
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                        ${orderData.isExpress 
+                            ? '<i class="fas fa-bolt" style="color: var(--accent-blue); margin-right: 10px;"></i> Ваш экспресс-заказ будет обработан в течение 1 часа.' 
+                            : 'Мы свяжемся с вами в течение 24 часов для подтверждения заказа.'}
+                    </p>
+                    
+                    <div style="display: flex; gap: 1rem; justify-content: center;">
+                        <button onclick="window.location.href='?'" class="btn btn-primary">
+                            <i class="fas fa-plus btn-icon"></i> Новый заказ
+                        </button>
+                        <button onclick="window.print()" style="padding: 1rem 2rem; background: rgba(30, 41, 59, 0.5); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-primary); cursor: pointer; transition: var(--transition);">
+                            <i class="fas fa-print" style="margin-right: 10px;"></i> Печать
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function showError(message) {
+            const orderContent = document.getElementById('orderContent');
+            orderContent.innerHTML = `
+                <div class="error-state">
+                    <div class="error-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h2>Ошибка загрузки</h2>
+                    <p>${message}</p>
+                    <p style="margin: 1.5rem 0; font-weight: 600; color: var(--text-primary);">Выберите один из тарифов:</p>
+                    
+                    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                        <a href="?tariff=base&type=normal" class="btn" style="background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple)); color: white; text-decoration: none;">
+                            <i class="fas fa-server btn-icon"></i> Базовый тариф
+                        </a>
+                        <a href="?tariff=business&type=express" class="btn" style="background: linear-gradient(135deg, var(--accent-purple), #a78bfa); color: white; text-decoration: none;">
+                            <i class="fas fa-rocket btn-icon"></i> Бизнес тариф
+                        </a>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

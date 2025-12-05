@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataFort Solutions | Выделенные серверы и Дата-центры</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="main.html" class="logo">
+                <span class="blue">Data</span><span class="purple">Fort</span>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="main.html" class="nav-link active">Главная</a>
+                
+                <div class="dropdown">
+                    <a href="services.html" class="nav-link">
+                        Услуги <i class="fas fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-content glass">
+                        <a href="services.html#servers">Выделенные серверы</a>
+                        <a href="services.html#cloud">Облачные решения</a>
+                        <a href="services.html#colocation">Colocation</a>
+                        <a href="services.html#security">Кибербезопасность</a>
+                        <a href="services.html#infrastructure">IT-инфраструктура</a>
+                    </div>
+                </div>
+                
+                <a href="datacenters.html" class="nav-link">Дата-центры</a>
+                <a href="pricing.html" class="nav-link">Тарифы</a>
+                <a href="about.html" class="nav-link">О компании</a>
+                <a href="baseknow.html" class="nav-link">База знаний</a>
+                <a href="contact.html" class="nav-link">Контакты</a>
+                <a href="order.html" class="btn btn-primary">Заказать</a>
+            </nav>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Инфраструктура корпоративного уровня</h1>
+                <p class="subtitle">
+                    Выделенные серверы, облачные решения и дата-центры Tier III+ 
+                    для бизнеса с требованием к надежности 99.99%. Полный цикл 
+                    IT-инфраструктуры под ключ.
+                </p>
+                
+                <div class="flex gap-4 mb-6">
+                    <a href="pricing.html" class="btn btn-primary">
+                        <i class="fas fa-calculator"></i> Рассчитать стоимость
+                    </a>
+                    <a href="contact.html" class="btn btn-secondary">
+                        <i class="fas fa-headset"></i> Консультация
+                    </a>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat-card glass">
+                        <div class="stat-number text-gradient">99.99%</div>
+                        <div class="stat-label">Uptime SLA</div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-number text-gradient">12</div>
+                        <div class="stat-label">Дата-центров</div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-number text-gradient">40Gbps</div>
+                        <div class="stat-label">DDoS защита</div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-number text-gradient">24/7</div>
+                        <div class="stat-label">Поддержка</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2><span class="text-gradient">Ключевые услуги</span></h2>
+                <p class="subtitle">Полный спектр IT-решений для бизнеса любого масштаба</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card glass">
+                    <div class="service-icon text-gradient">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3>Выделенные серверы</h3>
+                    <p>Аппаратные серверы с полным root-доступом. Конфигурации под любые задачи: от хостинга до Big Data и AI.</p>
+                    <ul class="features-list">
+                        <li>Intel Xeon Gold/Platinum</li>
+                        <li>DDR4 ECC RAM</li>
+                        <li>NVMe SSD Enterprise</li>
+                        <li>10/40 GbE сеть</li>
+                    </ul>
+                    <a href="services.html#servers" class="btn btn-secondary">Подробнее</a>
+                </div>
+                
+                <div class="service-card glass">
+                    <div class="service-icon text-gradient">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3>Облачные решения</h3>
+                    <p>Гибкая облачная инфраструктура с почасовой оплатой. Виртуальные машины, хранилища, резервное копирование.</p>
+                    <ul class="features-list">
+                        <li>Public/Private Cloud</li>
+                        <li>Объектное хранилище S3</li>
+                        <li>Автомасштабирование</li>
+                        <li>Гибридные решения</li>
+                    </ul>
+                    <a href="services.html#cloud" class="btn btn-secondary">Подробнее</a>
+                </div>
+                
+                <div class="service-card glass">
+                    <div class="service-icon text-gradient">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Colocation</h3>
+                    <p>Размещение вашего оборудования в дата-центрах Tier III. Полный контроль над железом с нашей инфраструктурой.</p>
+                    <ul class="features-list">
+                        <li>Питание 2N+1</li>
+                        <li>Охлаждение N+1</li>
+                        <li>Круглосуточная охрана</li>
+                        <li>Физический доступ 24/7</li>
+                    </ul>
+                    <a href="services.html#colocation" class="btn btn-secondary">Подробнее</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Тарифные планы</h2>
+                <p class="subtitle">Гибкая система тарификации для различных бизнес-задач</p>
+            </div>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card glass">
+                    <h3>Базовый</h3>
+                    <p>Для стартапов и небольших проектов</p>
+                    <div class="price">$199<span>/месяц</span></div>
+                    <ul class="features-list">
+                        <li>1 выделенный сервер</li>
+                        <li>32 GB RAM</li>
+                        <li>1 TB NVMe SSD</li>
+                        <li>10 TB трафика</li>
+                        <li>Базовая защита</li>
+                    </ul>
+                    <a href="order.html" class="btn btn-secondary" style="width: 100%;">Заказать</a>
+                </div>
+                
+                <div class="pricing-card glass popular">
+                    <div style="position: absolute; top: 0; right: 0; background: var(--accent-blue); color: white; padding: 0.5rem 1rem; border-radius: 0 12px 0 8px;">
+                        Популярный
+                    </div>
+                    <h3>Бизнес</h3>
+                    <p>Для среднего бизнеса и онлайн-сервисов</p>
+                    <div class="price">$499<span>/месяц</span></div>
+                    <ul class="features-list">
+                        <li>3 выделенных сервера</li>
+                        <li>128 GB RAM</li>
+                        <li>4 TB NVMe SSD RAID</li>
+                        <li>Безлимитный трафик</li>
+                        <li>DDoS защита 20Gbps</li>
+                        <li>Резервное копирование</li>
+                    </ul>
+                    <a href="order.html" class="btn btn-primary" style="width: 100%;">Заказать</a>
+                </div>
+                
+                <div class="pricing-card glass">
+                    <h3>Корпоративный</h3>
+                    <p>Для крупных предприятий и финансовых организаций</p>
+                    <div class="price">$1,299<span>/месяц</span></div>
+                    <ul class="features-list">
+                        <li>Кластер из 8+ серверов</li>
+                        <li>512 GB RAM</li>
+                        <li>20 TB NVMe SSD RAID 10</li>
+                        <li>Приоритетная сеть</li>
+                        <li>DDoS защита 40Gbps</li>
+                        <li>Индивидуальная SLA</li>
+                        <li>Персональный менеджер</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-secondary" style="width: 100%;">Консультация</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Centers Map -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2><span class="text-gradient">Глобальная сеть дата-центров</span></h2>
+                <p class="subtitle">12 дата-центров уровня Tier III и Tier IV по всему миру</p>
+            </div>
+            
+            <div class="map-container glass">
+                <!-- Упрощенная SVG карта -->
+                <svg viewBox="0 0 800 400" style="width: 100%; height: 100%;">
+                    <!-- Контуры континентов -->
+                    <path d="M100,150 Q200,100 300,150 T500,100" stroke="var(--border-color)" stroke-width="1" fill="none" opacity="0.3"/>
+                    
+                    <!-- Маркеры ДЦ -->
+                    <circle cx="150" cy="120" r="8" fill="var(--accent-cyan)" class="map-marker" data-location="Москва" style="animation-delay: 0s;"></circle>
+                    <circle cx="250" cy="180" r="8" fill="var(--accent-cyan)" class="map-marker" data-location="Амстердам" style="animation-delay: 0.5s;"></circle>
+                    <circle cx="350" cy="100" r="8" fill="var(--accent-cyan)" class="map-marker" data-location="Сингапур" style="animation-delay: 1s;"></circle>
+                    <circle cx="450" cy="150" r="8" fill="var(--accent-cyan)" class="map-marker" data-location="Нью-Йорк" style="animation-delay: 1.5s;"></circle>
+                    <circle cx="550" cy="200" r="8" fill="var(--accent-cyan)" class="map-marker" data-location="Сан-Франциско" style="animation-delay: 2s;"></circle>
+                    
+                    <!-- Линии соединения -->
+                    <path d="M150,120 L250,180 L350,100 L450,150 L550,200" stroke="var(--accent-purple)" stroke-width="2" fill="none" stroke-dasharray="5,5" opacity="0.5"/>
+                </svg>
+                
+                <div class="map-overlay"></div>
+                
+                <!-- Легенда -->
+                <div style="position: absolute; bottom: 20px; left: 20px; background: var(--bg-glass); padding: 1rem; border-radius: 8px;">
+                    <h4 style="margin-bottom: 0.5rem;">Дата-центры:</h4>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div style="width: 12px; height: 12px; background: var(--accent-cyan); border-radius: 50%;"></div>
+                            <span>Москва (Tier III)</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div style="width: 12px; height: 12px; background: var(--accent-cyan); border-radius: 50%;"></div>
+                            <span>Амстердам (Tier IV)</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div style="width: 12px; height: 12px; background: var(--accent-cyan); border-radius: 50%;"></div>
+                            <span>Сингапур (Tier III)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="datacenters.html" class="btn btn-primary">
+                    <i class="fas fa-map-marked-alt"></i> Подробнее о дата-центрах
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h4>DataFort Solutions</h4>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                        Корпоративные IT-решения и инфраструктура с 2010 года.
+                    </p>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="#" style="color: var(--text-secondary);"><i class="fab fa-telegram"></i></a>
+                        <a href="#" style="color: var(--text-secondary);"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" style="color: var(--text-secondary);"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color: var(--text-secondary);"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Услуги</h4>
+                    <ul class="footer-links">
+                        <li><a href="services.html#servers">Выделенные серверы</a></li>
+                        <li><a href="services.html#cloud">Облачные решения</a></li>
+                        <li><a href="services.html#colocation">Colocation</a></li>
+                        <li><a href="services.html#security">Кибербезопасность</a></li>
+                        <li><a href="services.html#infrastructure">IT-инфраструктура</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Компания</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="about.html#team">Команда</a></li>
+                        <li><a href="about.html#partners">Партнеры</a></li>
+                        <li><a href="about.html#careers">Вакансии</a></li>
+                        <li><a href="baseknow.html">База знаний</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Контакты</h4>
+                    <ul class="footer-links">
+                        <li><a href="contact.html"><i class="fas fa-map-marker-alt"></i> Москва, ул. Ленина, 1</a></li>
+                        <li><a href="tel:+78001234567"><i class="fas fa-phone"></i> 8 (800) 123-45-67</a></li>
+                        <li><a href="mailto:sales@datafort.solutions"><i class="fas fa-envelope"></i> sales@datafort.solutions</a></li>
+                        <li><a href="support.html"><i class="fas fa-headset"></i> Техническая поддержка</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2010-2024 DataFort Solutions. Все права защищены.</p>
+                <p style="margin-top: 0.5rem;">
+                    <a href="terms.html" style="color: var(--text-muted); margin-right: 1rem;">Пользовательское соглашение</a>
+                    <a href="privacy-policy.html" style="color: var(--text-muted); margin-right: 1rem;">Политика конфиденциальности</a>
+                    <a href="sla.html" style="color: var(--text-muted);">SLA</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Мобильное меню
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            const nav = document.querySelector('.nav-links');
+            nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // Анимация при скролле
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Наблюдаем за всеми карточками
+        document.querySelectorAll('.service-card, .pricing-card, .stat-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+
+        // Обработка кликов по маркерам на карте
+        document.querySelectorAll('.map-marker').forEach(marker => {
+            marker.addEventListener('click', function() {
+                const location = this.getAttribute('data-location');
+                window.location.href = `datacenters.html#${location}`;
+            });
+        });
+
+        // Плавный скролл для якорных ссылок
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

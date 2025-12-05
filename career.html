@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карьера | DataFort</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #111827;
+            --bg-glass: rgba(30, 41, 59, 0.7);
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.3);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.05) 0%, transparent 20%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-link.active {
+            color: var(--accent-blue);
+        }
+
+        .nav-link.active:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-cyan));
+            border-radius: 2px;
+        }
+
+        .btn-account {
+            padding: 0.5rem 1.5rem;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .btn-account:hover {
+            border-color: var(--accent-blue);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 3rem 0;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Career Card */
+        .career-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .career-header {
+            background: linear-gradient(135deg, 
+                rgba(59, 130, 246, 0.2) 0%, 
+                rgba(139, 92, 246, 0.2) 100%);
+            padding: 2.5rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .career-header:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><path d="M0,0 L100,100 M100,0 L0,100" stroke="rgba(59,130,246,0.1)" stroke-width="1"/></svg>');
+            opacity: 0.3;
+        }
+
+        .career-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .career-content {
+            padding: 2.5rem;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .benefits-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .benefit-item {
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .benefit-icon {
+            color: var(--accent-green);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-text h4 {
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .benefit-text p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Form Styles */
+        .form-container {
+            margin-top: 2rem;
+        }
+
+        .form-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, var(--text-primary), var(--text-secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .form-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-control::placeholder {
+            color: var(--text-muted);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .select-wrapper {
+            position: relative;
+        }
+
+        .select-wrapper select {
+            appearance: none;
+            padding-right: 2.5rem;
+        }
+
+        .select-wrapper:after {
+            content: '▼';
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .radio-label:hover {
+            color: var(--text-primary);
+        }
+
+        .radio-label input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent-blue);
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .checkbox-label:hover {
+            color: var(--text-primary);
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent-blue);
+        }
+
+        /* File Upload */
+        .file-upload {
+            position: relative;
+            margin: 1rem 0;
+        }
+
+        .file-input {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 100%;
+            opacity: 0;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .file-label {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: rgba(17, 24, 39, 0.5);
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .file-label:hover {
+            border-color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .file-label i {
+            font-size: 1.5rem;
+            color: var(--accent-blue);
+        }
+
+        .file-info {
+            flex: 1;
+        }
+
+        .file-name {
+            display: block;
+            color: var(--text-primary);
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .file-hint {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .file-size {
+            color: var(--accent-cyan);
+            font-size: 0.875rem;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .skill-item {
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .skill-item:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+
+        .skill-item.selected {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: var(--accent-blue);
+        }
+
+        .skill-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .skill-item.selected .skill-checkbox {
+            background: var(--accent-blue);
+            border-color: var(--accent-blue);
+        }
+
+        .skill-item.selected .skill-checkbox:after {
+            content: '✓';
+            color: white;
+            font-size: 0.75rem;
+        }
+
+        .skill-name {
+            flex: 1;
+            color: var(--text-primary);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: white;
+            box-shadow: var(--shadow-glow);
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-icon {
+            margin-right: 10px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-bottom: 0.75rem;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .footer-link:hover {
+            color: var(--text-primary);
+        }
+
+        .footer-contact {
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        /* Success State */
+        .success-state {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 4rem 2rem;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            color: var(--accent-green);
+            margin-bottom: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .page-title {
+                font-size: 2.5rem;
+            }
+            
+            .career-content {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .career-header h2 {
+                font-size: 2rem;
+            }
+            
+            .radio-group {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="main.html" class="logo">
+                    <i class="fas fa-server logo-icon"></i>
+                    <span class="logo-text">CloudHost</span>
+                </a>
+                
+                <nav class="nav-links">
+                    <a href="main.html" class="nav-link">Главная</a>
+                    <a href="pricing.html" class="nav-link">Тарифы</a>
+                    <a href="order.html" class="nav-link">Оформление</a>
+                    <a href="consultation.html" class="nav-link">Консультация</a>
+                    <a href="career.html" class="nav-link active">Карьера</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">Присоединяйтесь к команде</h1>
+                <p class="page-subtitle">Мы ищем талантливых специалистов для развития инновационных облачных решений</p>
+            </div>
+            
+            <div class="career-card">
+                <div class="career-header">
+                    <h2>Отклик на вакансию</h2>
+                    <p>Заполните анкету и прикрепите резюме для рассмотрения вашей кандидатуры</p>
+                </div>
+                
+                <div class="career-content">
+                    <div class="benefits-grid">
+                        <div class="benefit-item">
+                            <i class="fas fa-briefcase benefit-icon"></i>
+                            <div class="benefit-text">
+                                <h4>Карьерный рост</h4>
+                                <p>Четкая система развития и регулярные повышения</p>
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-item">
+                            <i class="fas fa-graduation-cap benefit-icon"></i>
+                            <div class="benefit-text">
+                                <h4>Обучение</h4>
+                                <p>Бюджет на курсы, конференции и профессиональное развитие</p>
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-item">
+                            <i class="fas fa-heart benefit-icon"></i>
+                            <div class="benefit-text">
+                                <h4>Медицина</h4>
+                                <p>Корпоративная медицинская страховка для сотрудников</p>
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-item">
+                            <i class="fas fa-coins benefit-icon"></i>
+                            <div class="benefit-text">
+                                <h4>Оклад + бонусы</h4>
+                                <p>Конкурентная зарплата и система KPI-бонусов</p>
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-item">
+                            <i class="fas fa-couch benefit-icon"></i>
+                            <div class="benefit-text">
+                                <h4>Удаленка</h4>
+                                <p>Гибкий график и возможность удаленной работы</p>
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-item">
+                            <i class="fas fa-utensils benefit-icon"></i>
+                            <div class="benefit-text">
+                                <h4>Питание</h4>
+                                <p>Организованное питание и кофе-брейки в офисе</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-container">
+                        <h3 class="form-title">Анкета соискателя</h3>
+                        <p class="form-subtitle">Заполните информацию о себе для рассмотрения вашей кандидатуры</p>
+                        
+                        <form id="careerForm">
+                            <div class="form-group">
+                                <label class="form-label">Личные данные *</label>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                                    <input type="text" class="form-control" placeholder="Имя" required>
+                                    <input type="text" class="form-control" placeholder="Фамилия" required>
+                                </div>
+                                <input type="email" class="form-control" placeholder="Email *" required style="margin-bottom: 1rem;">
+                                <input type="tel" class="form-control" placeholder="Телефон *" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">На какую позицию вы претендуете? *</label>
+                                <div class="select-wrapper">
+                                    <select class="form-control" required>
+                                        <option value="" disabled selected>Выберите вакансию</option>
+                                        <option value="devops">DevOps инженер</option>
+                                        <option value="backend">Backend разработчик (Python/Go)</option>
+                                        <option value="frontend">Frontend разработчик (React/Vue)</option>
+                                        <option value="sre">SRE инженер</option>
+                                        <option value="security">Специалист по кибербезопасности</option>
+                                        <option value="support">Технический поддержка L2/L3</option>
+                                        <option value="sales">Менеджер по продажам</option>
+                                        <option value="marketing">Маркетолог</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Опыт работы в IT *</label>
+                                <div class="radio-group">
+                                    <label class="radio-label">
+                                        <input type="radio" name="experience" value="0-1" required> Менее 1 года
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="experience" value="1-3"> 1-3 года
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="experience" value="3-5"> 3-5 лет
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="experience" value="5+"> Более 5 лет
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Уровень английского языка *</label>
+                                <div class="radio-group">
+                                    <label class="radio-label">
+                                        <input type="radio" name="english" value="beginner" required> Beginner (A1-A2)
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="english" value="intermediate"> Intermediate (B1-B2)
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="english" value="advanced"> Advanced (C1-C2)
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Технологии и навыки *</label>
+                                <p style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem;">
+                                    Отметьте технологии, с которыми вы работали (можно выбрать несколько):
+                                </p>
+                                <div class="skills-grid" id="skillsGrid">
+                                    <!-- Skills will be added by JavaScript -->
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Ожидаемый уровень дохода *</label>
+                                <div class="select-wrapper">
+                                    <select class="form-control" required>
+                                        <option value="" disabled selected>Выберите диапазон</option>
+                                        <option value="100-150">100 000 - 150 000 ₽</option>
+                                        <option value="150-200">150 000 - 200 000 ₽</option>
+                                        <option value="200-250">200 000 - 250 000 ₽</option>
+                                        <option value="250-300">250 000 - 300 000 ₽</option>
+                                        <option value="300-400">300 000 - 400 000 ₽</option>
+                                        <option value="400+">От 400 000 ₽</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Формат работы *</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="work_format" value="office" required> Офис (Москва)
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="work_format" value="remote"> Удалённо
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="work_format" value="hybrid"> Гибридный формат
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Прикрепите резюме *</label>
+                                <div class="file-upload">
+                                    <input type="file" class="file-input" id="resumeFile" accept=".pdf,.doc,.docx,.txt" required>
+                                    <label for="resumeFile" class="file-label" id="fileLabel">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <div class="file-info">
+                                            <span class="file-name" id="fileName">Нажмите для выбора файла</span>
+                                            <span class="file-hint">PDF, DOC, DOCX, TXT (макс. 5 MB)</span>
+                                        </div>
+                                        <span class="file-size" id="fileSize"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Сопроводительное письмо</label>
+                                <textarea class="form-control" placeholder="Расскажите о себе, ваших достижениях и почему вы хотите работать у нас..."></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Откуда вы узнали о вакансии? *</label>
+                                <div class="select-wrapper">
+                                    <select class="form-control" required>
+                                        <option value="" disabled selected>Выберите вариант</option>
+                                        <option value="hh">HeadHunter</option>
+                                        <option value="habr">Habr Career</option>
+                                        <option value="linkedin">LinkedIn</option>
+                                        <option value="friends">Рекомендации друзей</option>
+                                        <option value="site">Сайт компании</option>
+                                        <option value="other">Другое</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group" style="margin-top: 2rem;">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane btn-icon"></i>
+                                    Отправить анкету
+                                </button>
+                            </div>
+                            
+                            <p style="text-align: center; color: var(--text-muted); font-size: 0.875rem; margin-top: 1.5rem;">
+                                Нажимая кнопку, вы соглашаетесь на обработку персональных данных в соответствии с 
+                                <a href="#" style="color: var(--accent-blue); text-decoration: none;">политикой конфиденциальности</a>
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h3 class="footer-title">CloudHost</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Высокопроизводительная облачная инфраструктура для бизнеса</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="#" style="color: var(--text-secondary); font-size: 1.2rem; transition: var(--transition);">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="#" style="color: var(--text-secondary); font-size: 1.2rem; transition: var(--transition);">
+                            <i class="fab fa-vk"></i>
+                        </a>
+                        <a href="#" style="color: var(--text-secondary); font-size: 1.2rem; transition: var(--transition);">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">Карьера</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Открытые вакансии</a></li>
+                        <li><a href="#" class="footer-link">Стажировки</a></li>
+                        <li><a href="#" class="footer-link">Условия работы</a></li>
+                        <li><a href="#" class="footer-link">Истории успеха</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">HR отдел</h3>
+                    <div class="footer-contact">
+                        <i class="fas fa-phone"></i>
+                        <span>+7 (999) 765-43-21</span>
+                    </div>
+                    <div class="footer-contact">
+                        <i class="fas fa-envelope"></i>
+                        <span>hr@cloudhost.ru</span>
+                    </div>
+                    <div class="footer-contact">
+                        <i class="fas fa-clock"></i>
+                        <span>Пн-Пт, 10:00-19:00</span>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">Контакты</h3>
+                    <div class="footer-contact">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Москва, ул. Технологическая, 42</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 CloudHost. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Навыки для выбора
+        const skills = [
+            { id: 'docker', name: 'Docker' },
+            { id: 'kubernetes', name: 'Kubernetes' },
+            { id: 'aws', name: 'AWS' },
+            { id: 'gcp', name: 'Google Cloud' },
+            { id: 'azure', name: 'Azure' },
+            { id: 'linux', name: 'Linux Administration' },
+            { id: 'python', name: 'Python' },
+            { id: 'golang', name: 'Go' },
+            { id: 'nodejs', name: 'Node.js' },
+            { id: 'react', name: 'React' },
+            { id: 'vue', name: 'Vue.js' },
+            { id: 'mysql', name: 'MySQL/PostgreSQL' },
+            { id: 'mongodb', name: 'MongoDB' },
+            { id: 'redis', name: 'Redis' },
+            { id: 'nginx', name: 'Nginx' },
+            { id: 'ansible', name: 'Ansible/Terraform' },
+            { id: 'jenkins', name: 'Jenkins/GitLab CI' },
+            { id: 'git', name: 'Git' },
+            { id: 'prometheus', name: 'Prometheus/Grafana' },
+            { id: 'elk', name: 'ELK Stack' },
+            { id: 'network', name: 'Сетевые технологии' },
+            { id: 'security', name: 'Безопасность' }
+        ];
+
+        // Генерация сетки навыков
+        const skillsGrid = document.getElementById('skillsGrid');
+        skills.forEach(skill => {
+            const skillItem = document.createElement('div');
+            skillItem.className = 'skill-item';
+            skillItem.innerHTML = `
+                <div class="skill-checkbox"></div>
+                <span class="skill-name">${skill.name}</span>
+            `;
+            
+            skillItem.addEventListener('click', function() {
+                this.classList.toggle('selected');
+            });
+            
+            skillsGrid.appendChild(skillItem);
+        });
+
+        // Обработка загрузки файла
+        const fileInput = document.getElementById('resumeFile');
+        const fileName = document.getElementById('fileName');
+        const fileSize = document.getElementById('fileSize');
+        const fileLabel = document.getElementById('fileLabel');
+
+        fileInput.addEventListener('change', function(e) {
+            if (this.files && this.files[0]) {
+                const file = this.files[0];
+                const fileSizeMB = (file.size / (1024 * 1024)).toFixed(2);
+                
+                // Проверка размера файла
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('Файл слишком большой. Максимальный размер — 5 MB.');
+                    this.value = '';
+                    fileName.textContent = 'Нажмите для выбора файла';
+                    fileSize.textContent = '';
+                    return;
+                }
+                
+                // Проверка типа файла
+                const allowedTypes = ['application/pdf', 'application/msword', 
+                                     'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 
+                                     'text/plain'];
+                if (!allowedTypes.includes(file.type)) {
+                    alert('Пожалуйста, загрузите файл в формате PDF, DOC, DOCX или TXT.');
+                    this.value = '';
+                    fileName.textContent = 'Нажмите для выбора файла';
+                    fileSize.textContent = '';
+                    return;
+                }
+                
+                fileName.textContent = file.name;
+                fileSize.textContent = `${fileSizeMB} MB`;
+                
+                // Визуальная обратная связь
+                fileLabel.style.borderColor = 'var(--accent-green)';
+                fileLabel.style.background = 'rgba(16, 185, 129, 0.05)';
+                
+                // Сброс стиля через 2 секунды
+                setTimeout(() => {
+                    fileLabel.style.borderColor = '';
+                    fileLabel.style.background = '';
+                }, 2000);
+            }
+        });
+
+        // Drag & Drop для файла
+        fileLabel.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            this.style.borderColor = 'var(--accent-blue)';
+            this.style.background = 'rgba(59, 130, 246, 0.05)';
+        });
+
+        fileLabel.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            this.style.borderColor = '';
+            this.style.background = '';
+        });
+
+        fileLabel.addEventListener('drop', function(e) {
+            e.preventDefault();
+            this.style.borderColor = '';
+            this.style.background = '';
+            
+            if (e.dataTransfer.files.length) {
+                fileInput.files = e.dataTransfer.files;
+                const event = new Event('change', { bubbles: true });
+                fileInput.dispatchEvent(event);
+            }
+        });
+
+        // Обработка формы
+        document.getElementById('careerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Проверка выбранных навыков
+            const selectedSkills = document.querySelectorAll('.skill-item.selected');
+            if (selectedSkills.length === 0) {
+                alert('Пожалуйста, выберите хотя бы один навык.');
+                return;
+            }
+            
+            const formData = new FormData(this);
+            const careerData = {
+                name: formData.get('name') || this.querySelector('input[placeholder="Имя"]').value + ' ' + 
+                       this.querySelector('input[placeholder="Фамилия"]').value,
+                email: this.querySelector('input[type="email"]').value,
+                phone: this.querySelector('input[type="tel"]').value,
+                position: this.querySelector('select').value,
+                experience: this.querySelector('input[name="experience"]:checked')?.value,
+                english: this.querySelector('input[name="english"]:checked')?.value,
+                salary: this.querySelector('select[required]').value,
+                source: this.querySelector('select[required]:last-of-type').value,
+                resume: fileInput.files[0]?.name || 'Не загружено',
+                timestamp: new Date().toISOString(),
+                applicationId: 'APP-' + Date.now().toString().slice(-6) + '-' + 
+                             Math.random().toString(36).substr(2, 5).toUpperCase()
+            };
+            
+            // Собираем выбранные навыки
+            const skillsArray = [];
+            selectedSkills.forEach(skill => {
+                skillsArray.push(skill.querySelector('.skill-name').textContent);
+            });
+            careerData.skills = skillsArray;
+            
+            // Сохраняем заявку
+            const applications = JSON.parse(localStorage.getItem('applications') || '[]');
+            applications.push(careerData);
+            localStorage.setItem('applications', JSON.stringify(careerData));
+            
+            // Показываем успех
+            const formContainer = document.querySelector('.form-container');
+            formContainer.innerHTML = `
+                <div class="success-state" style="background: transparent; border: none; padding: 2rem 0;">
+                    <div class="success-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h2 style="font-size: 2rem; margin-bottom: 1rem; color: var(--text-primary);">Заявка отправлена!</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 1.1rem;">
+                        Спасибо за ваш интерес к работе в CloudHost. Мы рассмотрим вашу кандидатуру в ближайшее время.
+                    </p>
+                    
+                    <div style="background: rgba(30, 41, 59, 0.5); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0; text-align: left;">
+                        <h3 style="margin-bottom: 1rem; font-weight: 600; color: var(--text-primary);">Детали заявки:</h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                            <div style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">ID заявки:</strong> ${careerData.applicationId}</div>
+                            <div style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">Позиция:</strong> ${document.querySelector('select').options[document.querySelector('select').selectedIndex].text}</div>
+                            <div style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">Опыт:</strong> ${careerData.experience}</div>
+                            <div style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">Навыки:</strong> ${skillsArray.length}</div>
+                        </div>
+                    </div>
+                    
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                        <i class="fas fa-clock" style="color: var(--accent-blue); margin-right: 8px;"></i>
+                        Обычно мы рассматриваем заявки в течение 3-5 рабочих дней
+                    </p>
+                    
+                    <button onclick="window.location.href='index.html'" class="btn btn-primary" style="width: auto;">
+                        <i class="fas fa-home btn-icon"></i> На главную
+                    </button>
+                </div>
+            `;
+        });
+
+        // Валидация email
+        const emailInput = document.querySelector('input[type="email"]');
+        emailInput.addEventListener('blur', function() {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(this.value) && this.value !== '') {
+                this.style.borderColor = '#ef4444';
+                this.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.1)';
+            } else {
+                this.style.borderColor = '';
+                this.style.boxShadow = '';
+            }
+        });
+    </script>
+</body>
+</html>

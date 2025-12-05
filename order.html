@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформление заказа | DataFort Solutions</title>
+    <link rel="stylesheet" href="orderstyle.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+   <!-- Хедер -->
+    <header style="position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 1rem 0; background: rgba(10, 10, 15, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color);">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <a href="main.html" style="font-size: 1.75rem; font-weight: 800; text-decoration: none; color: white;">
+                <span style="color: var(--accent-blue);">Data</span><span style="color: var(--accent-purple);">Fort</span>
+            </a>
+            <nav style="display: flex; gap: 2rem; align-items: center;">
+                <a href="main.html" style="color: var(--text-secondary); text-decoration: none;">Главная</a>
+                <a href="pricing.html" style="color: var(--text-secondary); text-decoration: none;">Тарифы</a>
+                <a href="order.html" style="color: white; text-decoration: none;">Заказать</a>
+                <a href="contact.html" style="color: var(--text-secondary); text-decoration: none;">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main>
+        <!-- Герой секция -->
+        <section class="order-hero">
+            <div class="container">
+                <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                    <h1>Оформление заказа</h1>
+                    <p style="font-size: 1.25rem; color: var(--text-secondary);">
+                        Выберите услугу, настройте конфигурацию и оформите заказ. Наши специалисты свяжутся с вами для подтверждения.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Прогресс заказа -->
+        <div class="container">
+            <div class="order-progress">
+                <div class="progress-step completed">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Выбор услуги</div>
+                </div>
+                <div class="progress-step active">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Конфигурация</div>
+                </div>
+                <div class="progress-step">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Контактные данные</div>
+                </div>
+                <div class="progress-step">
+                    <div class="step-number">4</div>
+                    <div class="step-label">Подтверждение</div>
+                </div>
+            </div>
+        </div>
+
+    <div class="container">
+        <h1>Оформление заказа</h1>
+
+        <!-- Отладочная информация -->
+        <div class="debug" id="debug-info">
+            <strong>Отладка:</strong> Здесь показываются полученные параметры
+        </div>
+
+        <!-- Форма заказа -->
+        <div id="order-form">
+            <div class="card">
+                <div class="card-title">Ваша конфигурация</div>
+                
+                <div class="config-item">
+                    <span class="config-name">Услуга:</span>
+                    <span class="config-value" id="display-service">Загрузка...</span>
+                </div>
+                
+                <div class="config-item">
+                    <span class="config-name">Процессор:</span>
+                    <span class="config-value" id="display-cpu">Загрузка...</span>
+                </div>
+                
+                <div class="config-item">
+                    <span class="config-name">Оперативная память:</span>
+                    <span class="config-value" id="display-ram">Загрузка...</span>
+                </div>
+                
+                <div class="config-item">
+                    <span class="config-name">Накопители:</span>
+                    <span class="config-value" id="display-storage">Загрузка...</span>
+                </div>
+                
+                <div class="config-item">
+                    <span class="config-name">Пропускная способность:</span>
+                    <span class="config-value" id="display-bandwidth">Загрузка...</span>
+                </div>
+                
+                <div class="config-item">
+                    <span class="config-name">Период оплаты:</span>
+                    <span class="config-value" id="display-period">Загрузка...</span>
+                </div>
+                
+                <div class="total" id="total-price">$0/мес</div>
+            </div>
+
+             <!-- Контактные данные -->
+                        <div class="order-form-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-user"></i>
+                                Контактные данные
+                            </h3>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Имя <span class="required">*</span></label>
+                                    <input type="text" class="form-input" id="firstName" required>
+                                    <div class="form-error" id="firstNameError">Пожалуйста, введите ваше имя</div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Фамилия <span class="required">*</span></label>
+                                    <input type="text" class="form-input" id="lastName" required>
+                                    <div class="form-error" id="lastNameError">Пожалуйста, введите вашу фамилию</div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Email <span class="required">*</span></label>
+                                    <input type="email" class="form-input" id="email" required>
+                                    <div class="form-error" id="emailError">Пожалуйста, введите корректный email</div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Телефон <span class="required">*</span></label>
+                                    <input type="tel" class="form-input" id="phone" required placeholder="+7 (___) ___-__-__">
+                                    <div class="form-error" id="phoneError">Пожалуйста, введите номер телефона</div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Компания</label>
+                                <input type="text" class="form-input" id="company">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Комментарий к заказу</label>
+                                <textarea class="form-textarea" id="comment" rows="3" placeholder="Особые требования, предпочтительное время развертывания..."></textarea>
+                            </div>
+                        </div>
+
+                       <!-- Соглашения -->
+<div class="order-form-section">
+    <div style="padding: 1.5rem; border-radius: 8px; background: rgba(59, 130, 246, 0.1);">
+        <div class="checkbox-container">
+            <input type="checkbox" id="agreement" onchange="validateForm()">
+            <div>
+                <label for="agreement">
+                    Я согласен с условиями <a href="#">Публичной оферты</a> и <a href="#">Соглашения SLA</a> <span class="required">*</span>
+                </label>
+                <div class="form-error" id="agreementError">Необходимо принять условия соглашения</div>
+            </div>
+        </div>
+        
+        <div class="checkbox-container">
+            <input type="checkbox" id="privacy" onchange="validateForm()">
+            <div>
+                <label for="privacy">
+                    Я согласен с <a href="#">Политикой конфиденциальности</a> и даю согласие на обработку персональных данных <span class="required">*</span>
+                </label>
+                <div class="form-error" id="privacyError">Необходимо принять политику конфиденциальности</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Блок с кнопкой заказа -->
+<div class="order-form-section">
+    <div style="display: flex; align-items: center; justify-content: space-between; background: rgba(59, 130, 246, 0.1); padding: 1.5rem; border-radius: 8px; border: 1px solid var(--accent-blue);">
+        <div style="flex: 1;">
+            <h4 style="margin-bottom: 0.5rem; color: white;">Итоговая стоимость</h4>
+            <div style="font-size: 2rem; font-weight: 700; color: var(--accent-green);" id="final-price">$0/мес</div>
+            <div style="color: var(--text-secondary); font-size: 0.875rem; margin-top: 0.5rem;">
+                Первый платеж после подтверждения заказа
+            </div>
+        </div>
+        <button 
+            class="order-btn" 
+            id="submit-order-btn" 
+            onclick="submitOrder()" 
+            style="margin-left: 2rem;"
+        >
+            <i class="fas fa-paper-plane"></i>
+            Оформить заказ
+        </button>
+    </div>
+</div>
+
+        <!-- Сообщение об успехе -->
+        <div class="success" id="success-message">
+            <i class="fas fa-check-circle"></i>
+            <h2>Заказ оформлен!</h2>
+            <p>Мы получили вашу заявку. Наш менеджер свяжется с вами в течение 15 минут.</p>
+            <br>
+            <button class="submit-btn" onclick="window.location.href='services.html'">
+                Вернуться к услугам
+            </button>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer style="background: var(--bg-secondary); padding: 4rem 0 2rem; margin-top: 4rem;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-bottom: 3rem;">
+                <div>
+                    <h4 style="margin-bottom: 1.5rem; font-size: 1.125rem;">Заказ услуг</h4>
+                    <p style="color: var(--text-secondary);">
+                        Оформление заказа занимает 5 минут. Дальше всю работу сделаем мы.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 style="margin-bottom: 1.5rem; font-size: 1.125rem;">Поддержка заказа</h4>
+                    <ul style="list-style: none;">
+                        <li><a href="contacts.html" style="color: var(--text-secondary); text-decoration: none;">Консультация</a></li>
+                        <li><a href="#" style="color: var(--text-secondary); text-decoration: none;">Статус заказа</a></li>
+                        <li><a href="#" style="color: var(--text-secondary); text-decoration: none;">Внести изменения</a></li>
+                        <li><a href="#" style="color: var(--text-secondary); text-decoration: none;">Отследить заказ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 style="margin-bottom: 1.5rem; font-size: 1.125rem;">Оплата</h4>
+                    <ul style="list-style: none;">
+                        <li><a href="#" style="color: var(--text-secondary); text-decoration: none;">Способы оплаты</a></li>
+                        <li><a href="#" style="color: var(--text-secondary); text-decoration: none;">Корпоративный счет</a></li>
+                        <li><a href="#" style="color: var(--text-secondary); text-decoration: none;">Безналичный расчет</a></li>
+                        <li><a href="#" style="color: var(--text-secondary); text-decoration: none;">Кредитная карта</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 style="margin-bottom: 1.5rem; font-size: 1.125rem;">Контакты отдела продаж</h4>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 0.5rem;">
+                            <i class="fas fa-phone" style="color: var(--text-secondary); width: 20px;"></i>
+                            <a href="tel:+78001234569" style="color: var(--text-secondary); text-decoration: none;">8 (800) 123-45-69</a>
+                        </li>
+                        <li style="margin-bottom: 0.5rem;">
+                            <i class="fas fa-envelope" style="color: var(--text-secondary); width: 20px;"></i>
+                            <a href="mailto:orders@datafort.solutions" style="color: var(--text-secondary); text-decoration: none;">orders@datafort.solutions</a>
+                        </li>
+                        <li style="margin-bottom: 0.5rem;">
+                            <i class="fas fa-clock" style="color: var(--text-secondary); width: 20px;"></i>
+                            <span style="color: var(--text-secondary);">Пн-Вс: 9:00-21:00</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="text-align: center; padding-top: 2rem; border-top: 1px solid var(--border-color); color: var(--text-muted);">
+                <p>&copy; 2010-2024 DataFort Solutions. Все заказы защищены договором.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.875rem;">
+                    <a href="#" style="color: var(--text-muted); margin-right: 1rem;">Условия отмены заказа</a>
+                    <a href="#" style="color: var(--text-muted); margin-right: 1rem;">Возврат средств</a>
+                    <a href="#" style="color: var(--text-muted);">Юридическая информация</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ========== ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ ==========
+        let orderConfig = {
+            service: '',
+            cpu: '',
+            ram: '',
+            storage: '',
+            bandwidth: '',
+            period: ''
+        };
+
+        let orderPrices = {
+            base: 0,
+            cpu: 0,
+            ram: 0,
+            storage: 0,
+            bandwidth: 0,
+            total: 0
+        };
+
+        // ========== ЗАГРУЗКА ПАРАМЕТРОВ ==========
+        function loadConfigFromURL() {
+            console.log('=== ЗАГРУЗКА ПАРАМЕТРОВ ИЗ URL ===');
+            
+            // Получаем параметры из URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const debugDiv = document.getElementById('debug-info');
+            
+            // Отображаем все полученные параметры
+            let debugHTML = '<strong>Полученные параметры:</strong><br>';
+            
+            // Загружаем основные параметры
+            orderConfig.service = urlParams.get('service') || 'dedicated';
+            orderConfig.cpu = urlParams.get('cpu') || '299';
+            orderConfig.ram = urlParams.get('ram') || '120';
+            orderConfig.storage = urlParams.get('storage') || '80';
+            orderConfig.bandwidth = urlParams.get('bandwidth') || '50';
+            orderConfig.period = urlParams.get('period') || '3';
+            
+            // Загружаем названия (если есть)
+            const cpuName = urlParams.get('cpuName') || 'Intel Xeon 16-core';
+            const ramName = urlParams.get('ramName') || '128 GB';
+            const storageName = urlParams.get('storageName') || '4 TB SSD RAID';
+            const bandwidthName = urlParams.get('bandwidthName') || '10 Gbps';
+            
+            // Показываем все параметры для отладки
+            for (const [key, value] of urlParams.entries()) {
+                debugHTML += `${key}: ${value}<br>`;
+            }
+            
+            debugDiv.innerHTML = debugHTML;
+            debugDiv.style.display = 'block';
+            
+            // Логируем в консоль
+            console.log('Параметры из URL:', Object.fromEntries(urlParams.entries()));
+            console.log('Загруженная конфигурация:', orderConfig);
+            
+            // Обновляем отображение
+            updateDisplay();
+            calculatePrice();
+        }
+
+        // ========== ОБНОВЛЕНИЕ ОТОБРАЖЕНИЯ ==========
+        function updateDisplay() {
+            // Названия услуг
+            const serviceNames = {
+                dedicated: 'Выделенный сервер',
+                cloud: 'Облачный сервер',
+                colocation: 'Colocation'
+            };
+            
+            // Названия периодов
+            const periodNames = {
+                '1': '1 месяц',
+                '3': '3 месяца',
+                '6': '6 месяцев',
+                '12': '12 месяцев'
+            };
+            
+            // Цены (форматирование)
+            const cpuPrice = parseInt(orderConfig.cpu);
+            const ramPrice = parseInt(orderConfig.ram);
+            const storagePrice = parseInt(orderConfig.storage);
+            const bandwidthPrice = parseInt(orderConfig.bandwidth);
+            
+            // Обновляем текст
+            document.getElementById('display-service').textContent = serviceNames[orderConfig.service] || orderConfig.service;
+            document.getElementById('display-cpu').textContent = `${getCPUName(orderConfig.cpu)} (+$${cpuPrice})`;
+            document.getElementById('display-ram').textContent = `${getRAMName(orderConfig.ram)} (+$${ramPrice})`;
+            document.getElementById('display-storage').textContent = `${getStorageName(orderConfig.storage)} (+$${storagePrice})`;
+            document.getElementById('display-bandwidth').textContent = `${getBandwidthName(orderConfig.bandwidth)} (+$${bandwidthPrice})`;
+            document.getElementById('display-period').textContent = periodNames[orderConfig.period] || orderConfig.period + ' месяцев';
+        }
+
+        // ========== ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ==========
+        function getCPUName(value) {
+            const names = {
+                '199': 'Intel Xeon E-2378 (8 ядер)',
+                '299': 'Intel Xeon Silver 4314 (16 ядер)',
+                '499': 'Intel Xeon Gold 6314U (32 ядер)',
+                '799': 'AMD EPYC 7713 (64 ядер)'
+            };
+            return names[value] || `Процессор ($${value})`;
+        }
+
+        function getRAMName(value) {
+            const names = {
+                '0': '32 GB DDR4',
+                '50': '64 GB DDR4',
+                '120': '128 GB DDR4',
+                '250': '256 GB DDR4'
+            };
+            return names[value] || `RAM ($${value})`;
+        }
+
+        function getStorageName(value) {
+            const names = {
+                '0': '1 TB NVMe SSD',
+                '30': '2 TB NVMe SSD',
+                '80': '4 TB NVMe SSD RAID 1',
+                '150': '8 TB NVMe SSD RAID 10'
+            };
+            return names[value] || `Storage ($${value})`;
+        }
+
+        function getBandwidthName(value) {
+            const names = {
+                '0': '1 Gbps, 10 TB трафика',
+                '50': '10 Gbps, безлимит',
+                '150': '40 Gbps, приоритетная сеть'
+            };
+            return names[value] || `Bandwidth ($${value})`;
+        }
+
+        // ========== РАСЧЕТ ЦЕНЫ ==========
+        function calculatePrice() {
+            // Базовые цены услуг
+            const basePrices = {
+                dedicated: 499,
+                cloud: 199,
+                colocation: 299
+            };
+            
+            // Получаем все цены
+            orderPrices.base = basePrices[orderConfig.service] || 0;
+            orderPrices.cpu = parseInt(orderConfig.cpu) || 0;
+            orderPrices.ram = parseInt(orderConfig.ram) || 0;
+            orderPrices.storage = parseInt(orderConfig.storage) || 0;
+            orderPrices.bandwidth = parseInt(orderConfig.bandwidth) || 0;
+            
+            // Считаем сумму
+            const subtotal = orderPrices.base + orderPrices.cpu + orderPrices.ram + 
+                           orderPrices.storage + orderPrices.bandwidth;
+            
+            // Скидка за период
+            let discount = 0;
+            if (orderConfig.period === '3') discount = 5;
+            if (orderConfig.period === '6') discount = 10;
+            if (orderConfig.period === '12') discount = 15;
+            
+            const discountAmount = subtotal * discount / 100;
+            orderPrices.total = subtotal - discountAmount;
+            
+            // Обновляем отображение
+            document.getElementById('total-price').textContent = '$' + Math.round(orderPrices.total) + '/мес';
+            
+            console.log('Рассчитанная цена:', orderPrices);
+        }
+
+        // ========== ОФОРМЛЕНИЕ ЗАКАЗА ==========
+        function submitOrder() {
+            // Получаем данные формы
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const comment = document.getElementById('comment').value;
+            
+            // Простая валидация
+            if (!name || !email || !phone) {
+                alert('Пожалуйста, заполните все обязательные поля');
+                return;
+            }
+            
+            // Показываем загрузку
+            const btn = document.querySelector('.submit-btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Оформление...';
+            btn.disabled = true;
+            
+            // Симуляция отправки (в реальном проекте здесь будет fetch)
+            setTimeout(() => {
+                // Скрываем форму, показываем успех
+                document.getElementById('order-form').style.display = 'none';
+                document.getElementById('success-message').style.display = 'block';
+                
+                // Прокручиваем к успешному сообщению
+                document.getElementById('success-message').scrollIntoView({ behavior: 'smooth' });
+                
+                // Логируем заказ
+                console.log('=== ЗАКАЗ ОФОРМЛЕН ===');
+                console.log('Конфигурация:', orderConfig);
+                console.log('Цена:', orderPrices);
+                console.log('Контактные данные:', { name, email, phone, comment });
+                
+            }, 1500);
+        }
+
+        // ========== ИНИЦИАЛИЗАЦИЯ ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('=== СТРАНИЦА ЗАКАЗА ЗАГРУЖЕНА ===');
+            
+            // Загружаем конфигурацию из URL
+            loadConfigFromURL();
+            
+            // Добавляем маску для телефона
+            const phoneInput = document.getElementById('phone');
+            phoneInput.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length > 0) {
+                    value = '+7 (' + value;
+                    if (value.length > 7) value = value.slice(0, 7) + ') ' + value.slice(7);
+                    if (value.length > 12) value = value.slice(0, 12) + '-' + value.slice(12);
+                    if (value.length > 15) value = value.slice(0, 15) + '-' + value.slice(15);
+                    if (value.length > 18) value = value.slice(0, 18);
+                }
+                e.target.value = value;
+            });
+        });
+
+        // Получаем параметры из URL
+const urlParams = new URLSearchParams(window.location.search);
+const selectedTariff = {
+    type: urlParams.get('tariff'), // 'base' или 'business'
+    period: urlParams.get('period'),
+    price: urlParams.get('price'),
+    isExpress: urlParams.get('express') === 'true'
+};
+
+// Сохраняем в localStorage/sessionStorage для дальнейшего использования
+sessionStorage.setItem('selectedTariff', JSON.stringify(selectedTariff));
+
+// Показываем выбранный тариф на странице
+document.getElementById('tariff-name').textContent = 
+    selectedTariff.type === 'base' ? 'Базовый' : 'Бизнес';
+
+    // ========== ВАЛИДАЦИЯ ФОРМЫ ==========
+function validateForm() {
+    const agreement = document.getElementById('agreement').checked;
+    const privacy = document.getElementById('privacy').checked;
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName = document.getElementById('lastName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    
+    let isValid = true;
+    
+    // Валидация чекбоксов
+    if (!agreement) {
+        document.getElementById('agreementError').style.display = 'block';
+        isValid = false;
+    } else {
+        document.getElementById('agreementError').style.display = 'none';
+    }
+    
+    if (!privacy) {
+        document.getElementById('privacyError').style.display = 'block';
+        isValid = false;
+    } else {
+        document.getElementById('privacyError').style.display = 'none';
+    }
+    
+    // Валидация полей
+    const validateField = (field, errorId, message) => {
+        if (!field) {
+            document.getElementById(errorId).textContent = message;
+            document.getElementById(errorId).style.display = 'block';
+            isValid = false;
+        } else {
+            document.getElementById(errorId).style.display = 'none';
+        }
+    };
+    
+    validateField(firstName, 'firstNameError', 'Пожалуйста, введите ваше имя');
+    validateField(lastName, 'lastNameError', 'Пожалуйста, введите вашу фамилию');
+    
+    if (!email || !email.includes('@')) {
+        document.getElementById('emailError').textContent = 'Пожалуйста, введите корректный email';
+        document.getElementById('emailError').style.display = 'block';
+        isValid = false;
+    } else {
+        document.getElementById('emailError').style.display = 'none';
+    }
+    
+    if (!phone || phone.replace(/\D/g, '').length < 11) {
+        document.getElementById('phoneError').textContent = 'Пожалуйста, введите номер телефона';
+        document.getElementById('phoneError').style.display = 'block';
+        isValid = false;
+    } else {
+        document.getElementById('phoneError').style.display = 'none';
+    }
+    
+    // Активация/деактивация кнопки
+    const submitBtn = document.getElementById('submit-order-btn');
+    if (isValid) {
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = '1';
+    } else {
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.7';
+    }
+    
+    return isValid;
+}
+
+// ========== ОФОРМЛЕНИЕ ЗАКАЗА (обновленная функция) ==========
+function submitOrder() {
+    if (!validateForm()) {
+        alert('Пожалуйста, заполните все обязательные поля корректно');
+        return;
+    }
+    
+    // Получаем данные формы
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName = document.getElementById('lastName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const company = document.getElementById('company').value.trim();
+    const comment = document.getElementById('comment').value.trim();
+    
+    // Показываем загрузку
+    const submitBtn = document.getElementById('submit-order-btn');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Обработка...';
+    submitBtn.disabled = true;
+    
+    // Генерируем номер заказа
+    const orderNumber = 'DF-' + new Date().getFullYear() + '-' + 
+        String(Math.floor(Math.random() * 1000)).padStart(3, '0');
+    
+    // Симуляция обработки заказа
+    setTimeout(() => {
+        // Скрываем форму
+        document.getElementById('order-form').style.display = 'none';
+        
+        // Обновляем информацию в сообщении
+        document.getElementById('order-number').textContent = orderNumber;
+        document.getElementById('customer-email').textContent = email;
+        
+        // Показываем сообщение о принятии
+        document.getElementById('manager-message').style.display = 'block';
+        
+        // Прокручиваем к сообщению
+        document.getElementById('manager-message').scrollIntoView({ 
+            behavior: 'smooth', 
+            block: 'center' 
+        });
+        
+        // Логируем заказ в консоль
+        console.log('=== ЗАКАЗ ОФОРМЛЕН ===');
+        console.log('Номер заказа:', orderNumber);
+        console.log('Конфигурация:', orderConfig);
+        console.log('Цена:', orderPrices);
+        console.log('Контактные данные:', { 
+            firstName, lastName, email, phone, company, comment 
+        });
+        
+        // Отправляем данные на сервер (в реальном проекте)
+        // simulateServerRequest(orderNumber, email);
+        
+    }, 2000);
+}
+
+// ========== СИМУЛЯЦИЯ ОТПРАВКИ НА СЕРВЕР ==========
+function simulateServerRequest(orderNumber, email) {
+    console.log('Отправка данных на сервер...');
+    
+    // В реальном проекте здесь будет fetch запрос
+    // fetch('/api/order', {
+    //     method: 'POST',
+    //     headers: { 'Content-Type': 'application/json' },
+    //     body: JSON.stringify({
+    //         orderNumber,
+    //         email,
+    //         config: orderConfig,
+    //         price: orderPrices.total,
+    //         contact: {
+    //             firstName: document.getElementById('firstName').value,
+    //             lastName: document.getElementById('lastName').value,
+    //             phone: document.getElementById('phone').value,
+    //             company: document.getElementById('company').value,
+    //             comment: document.getElementById('comment').value
+    //         }
+    //     })
+    // })
+}
+
+// ========== ОБНОВЛЕНИЕ ЦЕНЫ ==========
+function updateFinalPrice() {
+    const totalElement = document.getElementById('total-price');
+    const finalPriceElement = document.getElementById('final-price');
+    
+    if (totalElement && finalPriceElement) {
+        finalPriceElement.textContent = totalElement.textContent;
+    }
+}
+
+// ========== ИНИЦИАЛИЗАЦИЯ ==========
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('=== СТРАНИЦА ЗАКАЗА ЗАГРУЖЕНА ===');
+    
+    // Загружаем конфигурацию из URL
+    loadConfigFromURL();
+    
+    // Обновляем финальную цену
+    updateFinalPrice();
+    
+    // Наблюдаем за изменениями в цене
+    const observer = new MutationObserver(updateFinalPrice);
+    const totalElement = document.getElementById('total-price');
+    if (totalElement) {
+        observer.observe(totalElement, { childList: true, characterData: true });
+    }
+    
+    // Добавляем маску для телефона
+    const phoneInput = document.getElementById('phone');
+    phoneInput.addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\D/g, '');
+        if (value.length > 0) {
+            value = '+7 (' + value;
+            if (value.length > 7) value = value.slice(0, 7) + ') ' + value.slice(7);
+            if (value.length > 12) value = value.slice(0, 12) + '-' + value.slice(12);
+            if (value.length > 15) value = value.slice(0, 15) + '-' + value.slice(15);
+            if (value.length > 18) value = value.slice(0, 18);
+        }
+        e.target.value = value;
+        
+        // Валидируем форму после ввода
+        validateForm();
+    });
+    
+    // Валидация при изменении полей
+    const formInputs = document.querySelectorAll('#order-form input, #order-form textarea');
+    formInputs.forEach(input => {
+        input.addEventListener('input', validateForm);
+        input.addEventListener('change', validateForm);
+    });
+    
+    // Валидация при изменении чекбоксов
+    document.getElementById('agreement').addEventListener('change', validateForm);
+    document.getElementById('privacy').addEventListener('change', validateForm);
+    
+    // Инициализируем кнопку как неактивную
+    const submitBtn = document.getElementById('submit-order-btn');
+    if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.7';
+    }
+});
+// Обновляем итоговую цену
+updateFinalPrice();
+    </script>
+</body>
+</html>

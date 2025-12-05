@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты | DataFort Solutions - Связь с отделом продаж, поддержкой и техподдержкой</title>
+    <link rel="stylesheet" href="contactstyle.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Хедер -->
+    <header style="position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 1rem 0; background: rgba(10, 10, 15, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color);">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <a href="main.html" style="font-size: 1.75rem; font-weight: 800; text-decoration: none; color: white;">
+                <span style="color: var(--accent-blue);">Data</span><span style="color: var(--accent-purple);">Fort</span>
+            </a>
+            <nav style="display: flex; gap: 2rem; align-items: center;">
+                <a href="main.html" style="color: var(--text-secondary); text-decoration: none;">Главная</a>
+                <a href="services.html" style="color: var(--text-secondary); text-decoration: none;">Услуги</a>
+                <a href="datacenters.html" style="color: var(--text-secondary); text-decoration: none;">Дата-центры</a>
+                <a href="pricing.html" style="color: var(--text-secondary); text-decoration: none;">Тарифы</a>
+                <a href="contact.html" style="color: white; text-decoration: none;">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main>
+        <!-- Герой секция -->
+        <section class="contacts-hero">
+            <div class="container">
+                <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                    <h1>Свяжитесь с нами</h1>
+                    <p style="font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 2rem;">
+                        Мы готовы ответить на все ваши вопросы 24/7. Выберите удобный способ связи или оставьте заявку.
+                    </p>
+                    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                        <a href="#form" class="btn btn-primary">
+                            <i class="fas fa-envelope"></i> Написать сообщение
+                        </a>
+                        <a href="#emergency" class="btn" style="background: transparent; border: 1px solid var(--accent-red);">
+                            <i class="fas fa-phone-alt"></i> Экстренная связь
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Основной контент -->
+        <section style="padding: 4rem 0;">
+            <div class="container">
+                <div class="contacts-grid">
+                    <!-- Левая колонка: Форма -->
+                    <div id="form">
+                        <div class="contact-form glass">
+                            <h3 style="margin-bottom: 2rem;">Отправить сообщение</h3>
+                            
+                            <div id="formSuccess" class="form-success">
+                                <i class="fas fa-check-circle" style="color: var(--accent-green); font-size: 2rem; margin-bottom: 1rem;"></i>
+                                <h4>Сообщение отправлено!</h4>
+                                <p>Мы свяжемся с вами в течение 15 минут в рабочее время.</p>
+                            </div>
+                            
+                            <form id="contactForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Имя <span class="required">*</span></label>
+                                        <input type="text" class="form-input" id="name" name="name" required>
+                                        <div class="form-error" id="nameError">Пожалуйста, введите ваше имя</div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Фамилия</label>
+                                        <input type="text" class="form-input" id="surname" name="surname">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Email <span class="required">*</span></label>
+                                    <input type="email" class="form-input" id="email" name="email" required>
+                                    <div class="form-error" id="emailError">Пожалуйста, введите корректный email</div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Телефон</label>
+                                    <input type="tel" class="form-input" id="phone" name="phone" placeholder="+7 (___) ___-__-__">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Компания</label>
+                                    <input type="text" class="form-input" id="company" name="company">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Тема обращения <span class="required">*</span></label>
+                                    <select class="form-select" id="topic" name="topic" required>
+                                        <option value="">Выберите тему</option>
+                                        <option value="sales">Продажи и консультации</option>
+                                        <option value="technical">Техническая поддержка</option>
+                                        <option value="billing">Биллинг и финансы</option>
+                                        <option value="partnership">Партнерство</option>
+                                        <option value="other">Другое</option>
+                                    </select>
+                                    <div class="form-error" id="topicError">Пожалуйста, выберите тему обращения</div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Сообщение <span class="required">*</span></label>
+                                    <textarea class="form-textarea" id="message" name="message" required placeholder="Опишите ваш вопрос или задачу..."></textarea>
+                                    <div class="form-error" id="messageError">Пожалуйста, введите ваше сообщение</div>
+                                </div>
+                                
+                                <div class="form-checkbox">
+                                    <input type="checkbox" id="privacy" name="privacy" required>
+                                    <label for="privacy">
+                                        Я согласен с <a href="#" target="_blank">Политикой конфиденциальности</a> и даю согласие на обработку персональных данных <span class="required">*</span>
+                                    </label>
+                                </div>
+                                
+                                <div class="form-checkbox">
+                                    <input type="checkbox" id="newsletter" name="newsletter">
+                                    <label for="newsletter">
+                                        Подписаться на новости и специальные предложения
+                                    </label>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary" id="submitBtn">
+                                    <i class="fas fa-paper-plane"></i> Отправить сообщение
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <!-- Правая колонка: Контактная информация -->
+                    <div>
+                        <div class="contact-info glass">
+                            <h3 style="margin-bottom: 2rem;">Контактная информация</h3>
+                            
+                            <div class="contact-method">
+                                <div class="contact-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h4>Главный офис</h4>
+                                    <p>Москва, ул. Технологическая, 15</p>
+                                    <p>Бизнес-центр "Технопарк", 8 этаж</p>
+                                    <a href="#map" class="contact-link">Посмотреть на карте</a>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-method">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone-alt"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h4>Телефон</h4>
+                                    <p>Бесплатный номер по России</p>
+                                    <a href="tel:+78001234567" class="contact-link">8 (800) 123-45-67</a>
+                                    <p style="margin-top: 0.5rem; font-size: 0.875rem;">Международный: +7 (495) 123-45-67</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-method">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h4>Email</h4>
+                                    <p>Общие вопросы</p>
+                                    <a href="mailto:info@datafort.solutions" class="contact-link">info@datafort.solutions</a>
+                                    <p style="margin-top: 0.5rem; font-size: 0.875rem;">
+                                        Поддержка: <a href="mailto:support@datafort.solutions" class="contact-link">support@datafort.solutions</a>
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-method">
+                                <div class="contact-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h4>Часы работы</h4>
+                                    <p>Техническая поддержка работает 24/7</p>
+                                    <p>Офис: Пн-Пт, 9:00-19:00 (МСК)</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Карта -->
+                            <div class="map-container glass" id="map">
+                                <div class="map-placeholder">
+                                    <i class="fas fa-map-marked-alt"></i>
+                                    <h4>Карта расположения офиса</h4>
+                                    <p>ул. Технологическая, 15, Москва</p>
+                                    <button id="openMapBtn" style="background: transparent; border: 1px solid white; color: white; padding: 0.5rem 1rem; border-radius: 6px; margin-top: 1rem; cursor: pointer;">
+                                        Открыть в Google Maps
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Часы работы -->
+                            <div class="office-hours">
+                                <h4>Часы работы отделов</h4>
+                                <table class="hours-table">
+                                    <tr>
+                                        <td>Техническая поддержка</td>
+                                        <td>24/7</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Отдел продаж</td>
+                                        <td>9:00-21:00 (МСК)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Бухгалтерия</td>
+                                        <td>10:00-18:00 (МСК)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Руководство</td>
+                                        <td>10:00-19:00 (МСК)</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Отделы -->
+        <section style="padding: 4rem 0; background: var(--bg-secondary);">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Наши отделы</h2>
+                    <p>Свяжитесь с нужным отделом для решения вашего вопроса</p>
+                </div>
+                
+                <div class="departments-grid">
+                    <div class="department-card glass">
+                        <div class="department-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3>Техническая поддержка</h3>
+                        <p style="color: var(--text-secondary); margin: 1rem 0;">
+                            Решение технических вопросов, помощь с настройкой, мониторинг инфраструктуры.
+                        </p>
+                        <div style="margin-top: 1.5rem;">
+                            <div><strong>Телефон:</strong> <a href="tel:+78001234568" class="contact-link">8 (800) 123-45-68</a></div>
+                            <div><strong>Email:</strong> <a href="mailto:support@datafort.solutions" class="contact-link">support@datafort.solutions</a></div>
+                            <div><strong>Telegram:</strong> <a href="#" class="contact-link">@datafort_support</a></div>
+                        </div>
+                    </div>
+                    
+                    <div class="department-card glass">
+                        <div class="department-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h3>Отдел продаж</h3>
+                        <p style="color: var(--text-secondary); margin: 1rem 0;">
+                            Консультации по услугам, подготовка коммерческих предложений, заключение договоров.
+                        </p>
+                        <div style="margin-top: 1.5rem;">
+                            <div><strong>Телефон:</strong> <a href="tel:+78001234569" class="contact-link">8 (800) 123-45-69</a></div>
+                            <div><strong>Email:</strong> <a href="mailto:sales@datafort.solutions" class="contact-link">sales@datafort.solutions</a></div>
+                            <div><strong>WhatsApp:</strong> <a href="#" class="contact-link">+7 (999) 123-45-67</a></div>
+                        </div>
+                    </div>
+                    
+                    <div class="department-card glass">
+                        <div class="department-icon">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <h3>Бухгалтерия</h3>
+                        <p style="color: var(--text-secondary); margin: 1rem 0;">
+                            Финансовые вопросы, выставление счетов, закрывающие документы, налоговые вопросы.
+                        </p>
+                        <div style="margin-top: 1.5rem;">
+                            <div><strong>Телефон:</strong> <a href="tel:+78001234570" class="contact-link">8 (800) 123-45-70</a></div>
+                            <div><strong>Email:</strong> <a href="mailto:billing@datafort.solutions" class="contact-link">billing@datafort.solutions</a></div>
+                            <div><strong>Часы работы:</strong> Пн-Пт, 10:00-18:00</div>
+                        </div>
+                    </div>
+                    
+                    <div class="department-card glass">
+                        <div class="department-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>Партнерский отдел</h3>
+                        <p style="color: var(--text-secondary); margin: 1rem 0;">
+                            Реселлеры, интеграторы, совместные проекты, партнерские программы.
+                        </p>
+                        <div style="margin-top: 1.5rem;">
+                            <div><strong>Телефон:</strong> <a href="tel:+78001234571" class="contact-link">8 (800) 123-45-71</a></div>
+                            <div><strong>Email:</strong> <a href="mailto:partners@datafort.solutions" class="contact-link">partners@datafort.solutions</a></div>
+                            <div><strong>Сайт:</strong> <a href="#" class="contact-link">partners.datafort.solutions</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Экстренная связь -->
+        <section id="emergency" style="padding: 4rem 0;">
+            <div class="container">
+                <div class="emergency-contact glass">
+                    <div style="position: relative; z-index: 2;">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: var(--accent-red); margin-bottom: 1rem;"></i>
+                        <h3>Экстренная связь</h3>
+                        <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+                            Для критических инцидентов, влияющих на работоспособность инфраструктуры
+                        </p>
+                        <div class="emergency-number">8 (800) 123-45-99</div>
+                        <p style="color: var(--text-secondary);">
+                            Доступно 24/7. Ответ в течение 5 минут. Только для существующих клиентов.
+                        </p>
+                        <div style="margin-top: 1.5rem;">
+                            <a href="tel:+78001234599" class="btn" style="background: var(--accent-red); color: white; margin-right: 1rem;">
+                                <i class="fas fa-phone-alt"></i> Позвонить сейчас
+                            </a>
+                            <a href="support.html" class="btn btn-secondary">
+                                <i class="fas fa-ticket-alt"></i> Создать срочный тикет
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Соцсети -->
+        <section style="padding: 4rem 0; background: var(--bg-secondary);">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Мы в социальных сетях</h2>
+                    <p>Следите за обновлениями, новостями и техническими материалами</p>
+                </div>
+                
+                <div class="social-links">
+                    <a href="#" class="social-link" title="Telegram">
+                        <i class="fab fa-telegram"></i>
+                    </a>
+                    <a href="#" class="social-link" title="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="#" class="social-link" title="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-link" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="social-link" title="YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="#" class="social-link" title="Habr">
+                        <i class="fab fa-hacker-news"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA секция -->
+        <section style="padding: 6rem 0;">
+            <div class="container">
+                <div class="glass" style="padding: 4rem; text-align: center;">
+                    <h2 style="margin-bottom: 1rem;">Нужна индивидуальная консультация?</h2>
+                    <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 2rem;">
+                        Запланируйте встречу с нашим техническим специалистом для обсуждения вашего проекта.
+                    </p>
+                    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                        <a href="#form" class="btn btn-primary">
+                            <i class="fas fa-calendar-check"></i> Запланировать звонок
+                        </a>
+                        <a href="mailto:demo@datafort.solutions" class="btn" style="background: transparent; border: 1px solid var(--accent-blue);">
+                            <i class="fas fa-laptop-code"></i> Запросить демо
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer style="background: var(--bg-secondary); padding: 4rem 0 2rem;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-bottom: 3rem;">
+                <div>
+                    <h4 style="margin-bottom: 1.5rem; font-size: 1.125rem;">Контакты</h4>
+                    <p style="color: var(--text-secondary);">
+                        Мы всегда готовы помочь с вашими IT-задачами.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 style="margin-bottom: 1.5rem; font-size: 1.125rem;">Быстрые ссылки</h4>
+                    <ul style="list-style: none;">
+                        <li><a href="#form" style="color: var(--text-secondary); text-decoration: none;">Написать сообщение</a></li>
+                        <li><a href="#emergency" style="color: var(--text-secondary); text-decoration: none;">Экстренная связь</a></li>
+                        <li><a href="support.html" style="color: var(--text-secondary); text-decoration: none;">Техподдержка</a></li>
+                        <li><a href="#" style="color: var(--text-secondary); text-decoration: none;">Статус системы</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 style="margin-bottom: 1.5rem; font-size: 1.125rem;">Реквизиты</h4>
+                    <ul style="list-style: none;">
+                        <li style="color: var(--text-secondary);">ООО "ДатаФорт"</li>
+                        <li style="color: var(--text-secondary);">ИНН: 1234567890</li>
+                        <li style="color: var(--text-secondary);">ОГРН: 1234567890123</li>
+                        <li><a href="#" style="color: var(--text-secondary); text-decoration: none;">Скачать реквизиты</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 style="margin-bottom: 1.5rem; font-size: 1.125rem;">Юридическая информация</h4>
+                    <ul style="list-style: none;">
+                        <li><a href="#" style="color: var(--text-secondary); text-decoration: none;">Публичная оферта</a></li>
+                        <li><a href="#" style="color: var(--text-secondary); text-decoration: none;">Политика конфиденциальности</a></li>
+                        <li><a href="#" style="color: var(--text-secondary); text-decoration: none;">Условия использования</a></li>
+                        <li><a href="#" style="color: var(--text-secondary); text-decoration: none;">Соглашение SLA</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="text-align: center; padding-top: 2rem; border-top: 1px solid var(--border-color); color: var(--text-muted);">
+                <p>&copy; 2010-2024 DataFort Solutions. Все права защищены.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.875rem;">
+                    <a href="#" style="color: var(--text-muted); margin-right: 1rem;">Схема проезда</a>
+                    <a href="#" style="color: var(--text-muted); margin-right: 1rem;">Парковка для гостей</a>
+                    <a href="#" style="color: var(--text-muted);">Безопасный доступ</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Валидация и отправка формы
+        const contactForm = document.getElementById('contactForm');
+        const formSuccess = document.getElementById('formSuccess');
+        const submitBtn = document.getElementById('submitBtn');
+        
+        // Маска для телефона
+        const phoneInput = document.getElementById('phone');
+        phoneInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            
+            if (value.length > 0) {
+                value = '+7 (' + value;
+                
+                if (value.length > 7) {
+                    value = value.slice(0, 7) + ') ' + value.slice(7);
+                }
+                if (value.length > 12) {
+                    value = value.slice(0, 12) + '-' + value.slice(12);
+                }
+                if (value.length > 15) {
+                    value = value.slice(0, 15) + '-' + value.slice(15);
+                }
+                if (value.length > 18) {
+                    value = value.slice(0, 18);
+                }
+            }
+            
+            e.target.value = value;
+        });
+
+        // Валидация формы
+        function validateForm() {
+            let isValid = true;
+            const name = document.getElementById('name');
+            const email = document.getElementById('email');
+            const topic = document.getElementById('topic');
+            const message = document.getElementById('message');
+            const privacy = document.getElementById('privacy');
+            
+            // Сброс ошибок
+            document.querySelectorAll('.form-error').forEach(error => {
+                error.classList.remove('show');
+            });
+            
+            // Валидация имени
+            if (!name.value.trim()) {
+                document.getElementById('nameError').classList.add('show');
+                name.style.borderColor = 'var(--accent-red)';
+                isValid = false;
+            } else {
+                name.style.borderColor = 'var(--border-color)';
+            }
+            
+            // Валидация email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email.value.trim() || !emailRegex.test(email.value)) {
+                document.getElementById('emailError').classList.add('show');
+                email.style.borderColor = 'var(--accent-red)';
+                isValid = false;
+            } else {
+                email.style.borderColor = 'var(--border-color)';
+            }
+            
+            // Валидация темы
+            if (!topic.value) {
+                document.getElementById('topicError').classList.add('show');
+                topic.style.borderColor = 'var(--accent-red)';
+                isValid = false;
+            } else {
+                topic.style.borderColor = 'var(--border-color)';
+            }
+            
+            // Валидация сообщения
+            if (!message.value.trim()) {
+                document.getElementById('messageError').classList.add('show');
+                message.style.borderColor = 'var(--accent-red)';
+                isValid = false;
+            } else {
+                message.style.borderColor = 'var(--border-color)';
+            }
+            
+            // Валидация согласия
+            if (!privacy.checked) {
+                privacy.style.outline = '2px solid var(--accent-red)';
+                isValid = false;
+            } else {
+                privacy.style.outline = 'none';
+            }
+            
+            return isValid;
+        }
+
+        // Отправка формы
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (validateForm()) {
+                // Показываем состояние загрузки
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Отправка...';
+                submitBtn.disabled = true;
+                
+                // Симуляция отправки на сервер
+                setTimeout(() => {
+                    // Показываем успешное сообщение
+                    formSuccess.classList.add('show');
+                    contactForm.reset();
+                    
+                    // Возвращаем кнопку в исходное состояние
+                    submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Отправить сообщение';
+                    submitBtn.disabled = false;
+                    
+                    // Прокручиваем к сообщению об успехе
+                    formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    
+                    // Скрываем сообщение об успехе через 5 секунд
+                    setTimeout(() => {
+                        formSuccess.classList.remove('show');
+                    }, 5000);
+                }, 1500);
+            }
+        });
+
+        // Открытие карты
+        document.getElementById('openMapBtn').addEventListener('click', function() {
+            window.open('https://www.google.com/maps?q=Москва,+ул.+Технологическая,+15', '_blank');
+        });
+
+        // Плавный скролл для навигации
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#' || href === '') return;
+                
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: target.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Анимация появления элементов при скролле
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        // Наблюдаем за элементами
+        document.querySelectorAll('.contact-method, .department-card').forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(20px)';
+            item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(item);
+        });
+
+        // Интерактивность для социальных ссылок
+        document.querySelectorAll('.social-link').forEach(link => {
+            link.addEventListener('mouseenter', function() {
+                const icon = this.querySelector('i');
+                const classes = Array.from(icon.classList);
+                
+                // Определяем цвет для каждой социальной сети
+                let color = 'var(--accent-blue)';
+                
+                if (classes.includes('fa-telegram')) color = '#0088cc';
+                else if (classes.includes('fa-linkedin')) color = '#0077b5';
+                else if (classes.includes('fa-twitter')) color = '#1da1f2';
+                else if (classes.includes('fa-github')) color = '#333';
+                else if (classes.includes('fa-youtube')) color = '#ff0000';
+                else if (classes.includes('fa-hacker-news')) color = '#ff6600';
+                
+                this.style.background = color;
+            });
+            
+            link.addEventListener('mouseleave', function() {
+                this.style.background = 'rgba(255, 255, 255, 0.05)';
+            });
+        });
+
+        // Автозаполнение темы из URL параметров
+        const urlParams = new URLSearchParams(window.location.search);
+        const topicParam = urlParams.get('topic');
+        const planParam = urlParams.get('plan');
+        
+        if (topicParam) {
+            const topicSelect = document.getElementById('topic');
+            topicSelect.value = topicParam;
+        }
+        
+        if (planParam) {
+            const messageTextarea = document.getElementById('message');
+            messageTextarea.value = `Здравствуйте!\n\nИнтересует тариф "${planParam}". Пожалуйста, пришлите более подробную информацию и коммерческое предложение.\n\nСпасибо!`;
+        }
+    </script>
+</body>
+</html>

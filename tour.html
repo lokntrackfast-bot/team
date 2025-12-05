@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заказать тур по дата-центрам | DataFort Solutions</title>
+    <style>
+        /* Основные стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, sans-serif;
+        }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #111827;
+            --bg-glass: rgba(30, 41, 59, 0.7);
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --accent-orange: #f59e0b;
+            --accent-cyan: #06b6d4;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .glass {
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+        }
+
+        /* Хедер */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+            background: rgba(10, 10, 15, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .logo-blue {
+            color: var(--accent-blue);
+        }
+
+        .logo-purple {
+            color: var(--accent-purple);
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        nav a.active {
+            color: white;
+        }
+
+        /* Основной контент */
+        .order-hero {
+            padding: 140px 0 40px;
+            text-align: center;
+            background: linear-gradient(135deg, 
+                rgba(10, 10, 15, 0.95) 0%,
+                rgba(30, 41, 59, 0.6) 50%,
+                rgba(139, 92, 246, 0.1) 100%);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Форма заказа */
+        .order-form {
+            margin: 2rem 0 4rem;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+            padding: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title i {
+            color: var(--accent-blue);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .required {
+            color: var(--accent-red);
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        /* Выбор локации */
+        .location-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .location-option {
+            padding: 1.5rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        .location-option:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+
+        .location-option.selected {
+            border-color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.1);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .location-icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .location-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .location-status {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .location-status.available {
+            color: var(--accent-green);
+        }
+
+        .location-status.unavailable {
+            color: var(--accent-red);
+        }
+
+        /* Календарь */
+        .date-picker {
+            margin-bottom: 1rem;
+        }
+
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .calendar-header {
+            text-align: center;
+            padding: 0.5rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .calendar-day {
+            padding: 0.75rem;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .calendar-day:hover {
+            background: rgba(59, 130, 246, 0.2);
+        }
+
+        .calendar-day.available {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-green);
+            border: 1px solid var(--accent-green);
+        }
+
+        .calendar-day.selected {
+            background: var(--accent-blue);
+            color: white;
+            border-color: var(--accent-blue);
+        }
+
+        .calendar-day.unavailable {
+            opacity: 0.3;
+            cursor: not-allowed;
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        /* Временные слоты */
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .time-slot {
+            padding: 1rem;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .time-slot:hover {
+            border-color: var(--accent-blue);
+        }
+
+        .time-slot.selected {
+            background: var(--accent-blue);
+            color: white;
+            border-color: var(--accent-blue);
+        }
+
+        .time-slot.unavailable {
+            opacity: 0.3;
+            cursor: not-allowed;
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        /* Счетчик гостей */
+        .guest-counter {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .counter-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .counter-btn:hover {
+            background: var(--accent-purple);
+        }
+
+        .counter-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .counter-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        /* Информация о туре */
+        .tour-info {
+            margin: 2rem 0;
+            padding: 1.5rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .info-item i {
+            color: var(--accent-blue);
+            font-size: 1.25rem;
+        }
+
+        /* Важная информация */
+        .important-info {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--accent-red);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+
+        /* Чекбоксы */
+        .checkbox-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            align-items: flex-start;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            margin-top: 0.25rem;
+        }
+
+        .checkbox-group label {
+            color: var(--text-secondary);
+        }
+
+        .checkbox-group a {
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+
+        /* Кнопка */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1.125rem;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: white;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Сообщение об успехе */
+        .success-message {
+            padding: 4rem 2rem;
+            text-align: center;
+            display: none;
+        }
+
+        .success-message.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            color: var(--accent-green);
+            margin-bottom: 1.5rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Карта локаций */
+        .location-map {
+            margin: 2rem 0;
+            padding: 1.5rem;
+        }
+
+        .map-preview {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        /* Футер */
+        footer {
+            background: var(--bg-secondary);
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .form-section {
+                padding: 1.5rem 1rem;
+            }
+            
+            nav {
+                gap: 1rem;
+            }
+            
+            .location-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .location-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .time-slots {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Хедер -->
+    <header>
+        <div class="header-container">
+            <a href="main.html" class="logo">
+                <span class="logo-blue">Data</span><span class="logo-purple">Fort</span>
+            </a>
+            <nav>
+                <a href="main.html">Главная</a>
+                <a href="tour.html">Туры</a>
+                <a href="order.html" class="active">Заказать</a>
+                <a href="contact.html">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main>
+        <!-- Герой секция -->
+        <section class="order-hero">
+            <div class="container">
+                <h1>Туры по дата-центрам по всему миру</h1>
+                <p class="subtitle">
+                    Посетите наши дата-центры в 5 столицах цифрового мира. Выберите локацию, дату и время для экскурсии.
+                </p>
+            </div>
+        </section>
+
+        <div class="container">
+            <!-- Форма заказа -->
+            <div id="orderForm">
+                <form class="order-form">
+                    <!-- Выбор локации -->
+                    <div class="form-section glass">
+                        <h3 class="section-title">
+                            <i class="fas fa-globe"></i>
+                            Выберите город
+                        </h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                            Доступные даты и время зависят от выбранной локации
+                        </p>
+                        
+                        <div class="location-options" id="locationOptions">
+                            <!-- Локации будут сгенерированы JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Информация о выбранном дата-центре -->
+                    <div class="form-section glass" id="locationInfo" style="display: none;">
+                        <h3 class="section-title">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span id="selectedLocationName">Москва</span>
+                        </h3>
+                        
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <i class="fas fa-map-pin"></i>
+                                <div>
+                                    <div style="font-weight: 600;">Адрес</div>
+                                    <div style="color: var(--text-secondary);" id="locationAddress"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <i class="fas fa-building"></i>
+                                <div>
+                                    <div style="font-weight: 600;">Площадь</div>
+                                    <div style="color: var(--text-secondary);" id="locationSize"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <i class="fas fa-bolt"></i>
+                                <div>
+                                    <div style="font-weight: 600;">Мощность</div>
+                                    <div style="color: var(--text-secondary);" id="locationPower"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <div>
+                                    <div style="font-weight: 600;">Уровень защиты</div>
+                                    <div style="color: var(--text-secondary);" id="locationTier"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="map-preview" id="locationMap">
+                            <!-- Карта будет сгенерирована JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Выбор даты -->
+                    <div class="form-section glass" id="dateSection" style="display: none;">
+                        <h3 class="section-title">
+                            <i class="fas fa-calendar-alt"></i>
+                            Выберите дату посещения
+                        </h3>
+                        
+                        <div class="form-group">
+                            <label class="form-label" id="dateLabel">Доступные даты для Москвы *</label>
+                            <input type="date" class="form-input" id="visitDate" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Или выберите из календаря:</label>
+                            <div class="calendar" id="calendar">
+                                <!-- Календарь будет сгенерирован JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Выбор времени -->
+                    <div class="form-section glass" id="timeSection" style="display: none;">
+                        <h3 class="section-title">
+                            <i class="fas fa-clock"></i>
+                            Выберите время
+                        </h3>
+                        
+                        <div class="time-slots" id="timeSlots">
+                            <!-- Временные слоты будут сгенерированы JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Количество гостей -->
+                    <div class="form-section glass" id="guestsSection" style="display: none;">
+                        <h3 class="section-title">
+                            <i class="fas fa-users"></i>
+                            Количество гостей
+                        </h3>
+                        
+                        <div class="guest-counter">
+                            <button type="button" class="counter-btn" id="decreaseGuests">-</button>
+                            <div class="counter-value" id="guestCount">2</div>
+                            <button type="button" class="counter-btn" id="increaseGuests">+</button>
+                        </div>
+                        <p style="color: var(--text-secondary); margin-top: 1rem;">
+                            * Максимальная группа: 10 человек. Для групп больше 10 человек свяжитесь с нами.
+                        </p>
+                    </div>
+
+                    <!-- Информация о туре -->
+                    <div class="tour-info glass">
+                        <h3 class="section-title">
+                            <i class="fas fa-info-circle"></i>
+                            Информация о туре
+                        </h3>
+                        
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <div style="font-weight: 600;">Продолжительность</div>
+                                    <div style="color: var(--text-secondary);">2 часа</div>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <i class="fas fa-walking"></i>
+                                <div>
+                                    <div style="font-weight: 600;">Экскурсия включает</div>
+                                    <div style="color: var(--text-secondary);">Осмотр машзалов, демо-зона, Q&A</div>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <i class="fas fa-language"></i>
+                                <div>
+                                    <div style="font-weight: 600;">Язык тура</div>
+                                    <div style="color: var(--text-secondary);">Русский / Английский</div>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <i class="fas fa-tag"></i>
+                                <div>
+                                    <div style="font-weight: 600;">Стоимость</div>
+                                    <div style="color: var(--accent-green); font-weight: 600;">Бесплатно</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Важная информация -->
+                    <div class="important-info">
+                        <div style="display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem;">
+                            <i class="fas fa-exclamation-triangle" style="color: var(--accent-red);"></i>
+                            <div>
+                                <h4 style="margin-bottom: 0.5rem;">Важная информация</h4>
+                                <p style="color: var(--text-secondary);">
+                                    При себе обязательно иметь <strong>паспорт</strong> для оформления пропуска.<br>
+                                    Дети до 12 лет не допускаются. Форма одежды - закрытая обувь, без свободной одежды.<br>
+                                    <span id="timezoneInfo"></span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Контактные данные -->
+                    <div class="form-section glass" id="contactSection" style="display: none;">
+                        <h3 class="section-title">
+                            <i class="fas fa-user"></i>
+                            Контактные данные
+                        </h3>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                            <div class="form-group">
+                                <label class="form-label">Имя *</label>
+                                <input type="text" class="form-input" id="firstName" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Фамилия *</label>
+                                <input type="text" class="form-input" id="lastName" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Email *</label>
+                            <input type="email" class="form-input" id="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Телефон *</label>
+                            <input type="tel" class="form-input" id="phone" required placeholder="+7 (___) ___-__-__">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Компания (необязательно)</label>
+                            <input type="text" class="form-input" id="company">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Комментарий (необязательно)</label>
+                            <textarea class="form-input" id="comment" rows="3" placeholder="Особые пожелания, вопросы, дополнительные участники..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Соглашения -->
+                    <div class="form-section glass" id="agreementSection" style="display: none;">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="agreement" required>
+                            <label for="agreement">
+                                Я согласен с <a href="#">правилами посещения</a> и подтверждаю, что ознакомлен с требованиями безопасности *
+                            </label>
+                        </div>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="privacy" required>
+                            <label for="privacy">
+                                Я согласен с <a href="#">политикой конфиденциальности</a> и даю согласие на обработку персональных данных *
+                            </label>
+                        </div>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="travel" required>
+                            <label for="travel">
+                                Подтверждаю, что имею право на въезд в выбранную страну и несу ответственность за получение виз, если это необходимо *
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Кнопка отправки -->
+                    <div id="submitSection" style="display: none;">
+                        <button type="submit" class="btn btn-primary" id="submitOrder">
+                            <i class="fas fa-calendar-check"></i> Забронировать тур в  <span id="submitLocation">Москве</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Сообщение об успехе -->
+            <div id="successMessage" class="success-message glass" style="display: none;">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2 style="margin-bottom: 1rem;">Тур успешно забронирован!</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    Спасибо за ваш интерес!<br>
+                    <strong id="tourLocation"></strong> - <strong id="tourDate"></strong> в <strong id="tourTime"></strong><br>
+                    На вашу почту <strong id="tourEmail"></strong> отправлено подтверждение с деталями тура и рекомендациями.
+                </p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="main.html" class="btn btn-primary" style="width: auto;">
+                        <i class="fas fa-home"></i> На главную
+                    </a>
+                    <button class="btn" id="addToCalendar" style="width: auto; background: rgba(59, 130, 246, 0.1); border: 1px solid var(--accent-blue); color: white;">
+                        <i class="fas fa-calendar-plus"></i> Добавить в календарь
+                    </button>
+                    <a href="tour.html" class="btn" style="width: auto; background: rgba(139, 92, 246, 0.1); border: 1px solid var(--accent-purple); color: white;">
+                        <i class="fas fa-map-marked-alt"></i> Посмотреть другие туры
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Футер -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div>
+                    <h4 style="margin-bottom: 1.5rem; font-size: 1.125rem;">О турах</h4>
+                    <p style="color: var(--text-secondary);">
+                        Экскурсии проводятся по предварительной записи в 5 городах мира. Тур длится 2 часа и абсолютно бесплатен.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 style="margin-bottom: 1.5rem; font-size: 1.125rem;">Наши локации</h4>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 0.5rem; color: var(--text-secondary);">🇷🇺 Москва, Россия</li>
+                        <li style="margin-bottom: 0.5rem; color: var(--text-secondary);">🇳🇱 Амстердам, Нидерланды</li>
+                        <li style="margin-bottom: 0.5rem; color: var(--text-secondary);">🇸🇬 Сингапур</li>
+                        <li style="margin-bottom: 0.5rem; color: var(--text-secondary);">🇺🇸 Нью-Йорк, США</li>
+                        <li style="margin-bottom: 0.5rem; color: var(--text-secondary);">🇯🇵 Токио, Япония</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 style="margin-bottom: 1.5rem; font-size: 1.125rem;">Контакты</h4>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 0.5rem;">
+                            <i class="fas fa-phone" style="color: var(--text-secondary); width: 20px;"></i>
+                            <a href="tel:+78001234569" style="color: var(--text-secondary); text-decoration: none;">8 (800) 123-45-69</a>
+                        </li>
+                        <li style="margin-bottom: 0.5rem;">
+                            <i class="fas fa-envelope" style="color: var(--text-secondary); width: 20px;"></i>
+                            <a href="mailto:tours@datafort.solutions" style="color: var(--text-secondary); text-decoration: none;">tours@datafort.solutions</a>
+                        </li>
+                        <li style="margin-bottom: 0.5rem;">
+                            <i class="fas fa-clock" style="color: var(--text-secondary); width: 20px;"></i>
+                            <span style="color: var(--text-secondary);">Круглосуточная поддержка</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 DataFort Solutions. Все туры проводятся бесплатно.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.875rem;">
+                    <a href="#" style="color: var(--text-muted); margin-right: 1rem;">Правила посещения</a>
+                    <a href="#" style="color: var(--text-muted); margin-right: 1rem;">Требования безопасности</a>
+                    <a href="#" style="color: var(--text-muted);">FAQ</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Данные локаций
+        const locations = {
+            moscow: {
+                id: 'moscow',
+                name: 'Москва',
+                country: 'Россия',
+                flag: '🇷🇺',
+                address: 'ул. Серверная, 1, Москва, 115191',
+                size: '5,000 м²',
+                power: '10 МВт',
+                tier: 'Tier III+',
+                timezone: 'MSK (UTC+3)',
+                icon: 'fa-snowflake',
+                color: '#3b82f6',
+                available: true,
+                dates: generateDatesForLocation('moscow'),
+                timeSlots: ['10:00', '14:00', '18:00']
+            },
+            amsterdam: {
+                id: 'amsterdam',
+                name: 'Амстердам',
+                country: 'Нидерланды',
+                flag: '🇳🇱',
+                address: 'Science Park 900, 1098 XH Amsterdam',
+                size: '8,000 м²',
+                power: '15 МВт',
+                tier: 'Tier IV',
+                timezone: 'CET (UTC+1)',
+                icon: 'fa-tint',
+                color: '#10b981',
+                available: true,
+                dates: generateDatesForLocation('amsterdam'),
+                timeSlots: ['09:00', '13:00', '17:00']
+            },
+            singapore: {
+                id: 'singapore',
+                name: 'Сингапур',
+                country: 'Сингапур',
+                flag: '🇸🇬',
+                address: '10 Tampines Industrial Ave 3, Singapore 528777',
+                size: '12,000 м²',
+                power: '20 МВт',
+                tier: 'Tier IV',
+                timezone: 'SGT (UTC+8)',
+                icon: 'fa-sun',
+                color: '#f59e0b',
+                available: true,
+                dates: generateDatesForLocation('singapore'),
+                timeSlots: ['11:00', '15:00', '19:00']
+            },
+            newyork: {
+                id: 'newyork',
+                name: 'Нью-Йорк',
+                country: 'США',
+                flag: '🇺🇸',
+                address: '32 Avenue of the Americas, New York, NY 10013',
+                size: '15,000 м²',
+                power: '25 МВт',
+                tier: 'Tier III+',
+                timezone: 'EST (UTC-5)',
+                icon: 'fa-building',
+                color: '#8b5cf6',
+                available: true,
+                dates: generateDatesForLocation('newyork'),
+                timeSlots: ['10:00', '14:00', '18:00']
+            },
+            tokyo: {
+                id: 'tokyo',
+                name: 'Токио',
+                country: 'Япония',
+                flag: '🇯🇵',
+                address: '1-9-2 Marunouchi, Chiyoda-ku, Tokyo 100-0005',
+                size: '6,000 м²',
+                power: '12 МВт',
+                tier: 'Tier III',
+                timezone: 'JST (UTC+9)',
+                icon: 'fa-mountain',
+                color: '#ef4444',
+                available: true,
+                dates: generateDatesForLocation('tokyo'),
+                timeSlots: ['10:30', '14:30', '18:30']
+            }
+        };
+
+        // Инициализация данных тура
+        let tourData = {
+            location: null,
+            date: null,
+            time: null,
+            guests: 2,
+            firstName: '',
+            lastName: '',
+            email: '',
+            phone: '',
+            company: '',
+            comment: ''
+        };
+
+        // Генерация доступных дат для локации
+        function generateDatesForLocation(locationId) {
+            const availableDates = [];
+            const today = new Date();
+            const daysToGenerate = 60; // на 2 месяца вперед
+            
+            // У каждой локации свои правила доступности
+            const rules = {
+                moscow: { excludeWeekends: true, excludeDates: ['2024-12-31', '2025-01-01', '2025-01-02', '2025-01-07'] },
+                amsterdam: { excludeWeekends: false, excludeDates: ['2024-12-25', '2024-12-26', '2025-01-01'] },
+                singapore: { excludeWeekends: false, excludeDates: ['2025-02-01', '2025-02-02'] },
+                newyork: { excludeWeekends: true, excludeDates: ['2024-12-25', '2025-01-01', '2025-01-20'] },
+                tokyo: { excludeWeekends: true, excludeDates: ['2024-12-31', '2025-01-01', '2025-01-02', '2025-01-03'] }
+            };
+            
+            const rule = rules[locationId] || { excludeWeekends: true, excludeDates: [] };
+            
+            for (let i = 1; i <= daysToGenerate; i++) {
+                const date = new Date();
+                date.setDate(today.getDate() + i);
+                
+                const dateStr = date.toISOString().split('T')[0];
+                
+                // Проверяем исключенные даты
+                if (rule.excludeDates.includes(dateStr)) {
+                    continue;
+                }
+                
+                // Проверяем выходные если нужно
+                if (rule.excludeWeekends && (date.getDay() === 0 || date.getDay() === 6)) {
+                    continue;
+                }
+                
+                // Для некоторых локаций дополнительные правила
+                if (locationId === 'amsterdam' && date.getDay() === 1) {
+                    // В Амстердаме нет туров по понедельникам
+                    continue;
+                }
+                
+                if (locationId === 'tokyo' && date.getDay() === 5) {
+                    // В Токио по пятницам особый график
+                    continue;
+                }
+                
+                availableDates.push(dateStr);
+            }
+            
+            return availableDates;
+        }
+
+        // Генерация локаций
+        function generateLocations() {
+            const container = document.getElementById('locationOptions');
+            container.innerHTML = '';
+            
+            Object.values(locations).forEach(location => {
+                const locationElement = document.createElement('div');
+                locationElement.className = `location-option ${location.available ? '' : 'unavailable'}`;
+                locationElement.innerHTML = `
+                    <div class="location-icon" style="color: ${location.color};">
+                        <i class="fas ${location.icon}"></i>
+                    </div>
+                    <div class="location-name">${location.flag} ${location.name}</div>
+                    <div class="location-status ${location.available ? 'available' : 'unavailable'}">
+                        ${location.available ? 'Доступно' : 'Недоступно'}
+                    </div>
+                `;
+                
+                if (location.available) {
+                    locationElement.addEventListener('click', () => selectLocation(location.id));
+                }
+                
+                container.appendChild(locationElement);
+            });
+            
+            // Выбираем Москву по умолчанию
+            selectLocation('moscow');
+        }
+
+        // Выбор локации
+        function selectLocation(locationId) {
+            const location = locations[locationId];
+            
+            if (!location || !location.available) return;
+            
+            // Снимаем выделение со всех локаций
+            document.querySelectorAll('.location-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Выделяем выбранную локацию
+            document.querySelectorAll('.location-option').forEach(opt => {
+                if (opt.querySelector('.location-name').textContent.includes(location.name)) {
+                    opt.classList.add('selected');
+                }
+            });
+            
+            // Обновляем данные
+            tourData.location = locationId;
+            
+            // Обновляем информацию о локации
+            updateLocationInfo(location);
+            
+            // Генерируем календарь для этой локации
+            generateCalendar(location.dates);
+            
+            // Генерируем временные слоты
+            generateTimeSlots(location.timeSlots);
+            
+            // Показываем следующие секции
+            document.getElementById('locationInfo').style.display = 'block';
+            document.getElementById('dateSection').style.display = 'block';
+            document.getElementById('timeSection').style.display = 'block';
+            document.getElementById('guestsSection').style.display = 'block';
+            document.getElementById('contactSection').style.display = 'block';
+            document.getElementById('agreementSection').style.display = 'block';
+            document.getElementById('submitSection').style.display = 'block';
+            
+            // Обновляем текст кнопки
+            document.getElementById('submitLocation').textContent = location.name;
+            
+            // Обновляем информацию о часовом поясе
+            document.getElementById('timezoneInfo').textContent = 
+                `Все время указано по местному времени: ${location.timezone}`;
+        }
+
+        // Обновление информации о локации
+        function updateLocationInfo(location) {
+            document.getElementById('selectedLocationName').textContent = `${location.name}, ${location.country}`;
+            document.getElementById('locationAddress').textContent = location.address;
+            document.getElementById('locationSize').textContent = location.size;
+            document.getElementById('locationPower').textContent = location.power;
+            document.getElementById('locationTier').textContent = location.tier;
+            
+            // Обновляем карту
+            const map = document.getElementById('locationMap');
+            map.innerHTML = `
+                <div style="text-align: center; padding: 2rem;">
+                    <i class="fas fa-map-marked-alt" style="font-size: 3rem; color: ${location.color}; margin-bottom: 1rem;"></i>
+                    <div style="font-weight: 600; margin-bottom: 0.5rem;">${location.name}, ${location.country}</div>
+                    <div style="color: var(--text-secondary); font-size: 0.875rem;">
+                        Дата-центр ${location.name}<br>
+                        ${location.tier}, ${location.power} мощность
+                    </div>
+                </div>
+            `;
+            
+            // Обновляем label для даты
+            document.getElementById('dateLabel').textContent = `Доступные даты для ${location.name} *`;
+        }
+
+        // Генерация календаря
+        function generateCalendar(availableDates) {
+            const calendar = document.getElementById('calendar');
+            calendar.innerHTML = '';
+            
+            // Заголовки дней недели
+            const weekdays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+            
+            weekdays.forEach(day => {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-header';
+                dayElement.textContent = day;
+                calendar.appendChild(dayElement);
+            });
+            
+            // Дни на 60 дней вперед
+            const today = new Date();
+            const daysInView = 60;
+            
+            for (let i = 1; i <= daysInView; i++) {
+                const date = new Date();
+                date.setDate(today.getDate() + i);
+                
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                dayElement.textContent = date.getDate();
+                
+                const dateStr = date.toISOString().split('T')[0];
+                
+                // Проверяем доступность даты
+                if (availableDates.includes(dateStr)) {
+                    dayElement.classList.add('available');
+                    dayElement.addEventListener('click', () => selectDate(dateStr, dayElement));
+                } else {
+                    dayElement.classList.add('unavailable');
+                }
+                
+                calendar.appendChild(dayElement);
+            }
+        }
+
+        // Выбор даты
+        function selectDate(date, element) {
+            // Снимаем выделение со всех дней
+            document.querySelectorAll('.calendar-day').forEach(day => {
+                day.classList.remove('selected');
+            });
+            
+            // Выделяем выбранный день
+            element.classList.add('selected');
+            
+            // Обновляем input type="date"
+            document.getElementById('visitDate').value = date;
+            tourData.date = date;
+            
+            // Форматируем дату для отображения
+            const dateObj = new Date(date);
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            console.log(`Выбрана дата: ${dateObj.toLocaleDateString('ru-RU', options)}`);
+        }
+
+        // Генерация временных слотов
+        function generateTimeSlots(slots) {
+            const container = document.getElementById('timeSlots');
+            container.innerHTML = '';
+            
+            slots.forEach(slot => {
+                const slotElement = document.createElement('div');
+                slotElement.className = 'time-slot';
+                slotElement.textContent = slot;
+                slotElement.setAttribute('data-time', slot);
+                
+                // Проверяем доступность слота (для демо - все доступны)
+                slotElement.addEventListener('click', function() {
+                    // Снимаем выделение со всех слотов
+                    document.querySelectorAll('.time-slot').forEach(s => {
+                        s.classList.remove('selected');
+                    });
+                    
+                    // Выделяем выбранный слот
+                    this.classList.add('selected');
+                    tourData.time = this.getAttribute('data-time');
+                });
+                
+                container.appendChild(slotElement);
+            });
+            
+            // Выбираем первый слот по умолчанию
+            if (slots.length > 0) {
+                container.querySelector('.time-slot').click();
+            }
+        }
+
+        // Управление количеством гостей
+        function setupGuestCounter() {
+            const decreaseBtn = document.getElementById('decreaseGuests');
+            const increaseBtn = document.getElementById('increaseGuests');
+            const guestCount = document.getElementById('guestCount');
+            
+            decreaseBtn.addEventListener('click', () => {
+                if (tourData.guests > 1) {
+                    tourData.guests--;
+                    guestCount.textContent = tourData.guests;
+                }
+            });
+            
+            increaseBtn.addEventListener('click', () => {
+                if (tourData.guests < 10) {
+                    tourData.guests++;
+                    guestCount.textContent = tourData.guests;
+                }
+            });
+        }
+
+        // Маска для телефона
+        function setupPhoneMask() {
+            const phoneInput = document.getElementById('phone');
+            phoneInput.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                
+                if (value.length > 0) {
+                    // Универсальная маска для международных номеров
+                    if (value.startsWith('7')) {
+                        // Российский номер
+                        value = '+7 (' + value.substring(1);
+                        if (value.length > 7) value = value.slice(0, 7) + ') ' + value.slice(7);
+                        if (value.length > 12) value = value.slice(0, 12) + '-' + value.slice(12);
+                        if (value.length > 15) value = value.slice(0, 15) + '-' + value.slice(15);
+                    } else {
+                        // Международный номер
+                        value = '+' + value;
+                    }
+                    
+                    if (value.length > 20) {
+                        value = value.slice(0, 20);
+                    }
+                }
+                
+                e.target.value = value;
+            });
+        }
+
+        // Валидация формы
+        function validateForm() {
+            let isValid = true;
+            
+            // Проверка локации
+            if (!tourData.location) {
+                alert('Пожалуйста, выберите город для тура');
+                return false;
+            }
+            
+            // Проверка даты
+            if (!tourData.date) {
+                alert('Пожалуйста, выберите дату посещения');
+                isValid = false;
+            }
+            
+            // Проверка времени
+            if (!tourData.time) {
+                alert('Пожалуйста, выберите время');
+                isValid = false;
+            }
+            
+            // Проверка обязательных полей
+            const requiredFields = ['firstName', 'lastName', 'email', 'phone'];
+            requiredFields.forEach(field => {
+                const element = document.getElementById(field);
+                if (!element.value.trim()) {
+                    element.style.borderColor = 'var(--accent-red)';
+                    isValid = false;
+                } else {
+                    element.style.borderColor = 'var(--border-color)';
+                }
+            });
+            
+            // Проверка email
+            const email = document.getElementById('email').value;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                document.getElementById('email').style.borderColor = 'var(--accent-red)';
+                isValid = false;
+            }
+            
+            // Проверка телефона
+            const phone = document.getElementById('phone').value;
+            if (!phone.trim() || phone.replace(/\D/g, '').length < 10) {
+                document.getElementById('phone').style.borderColor = 'var(--accent-red)';
+                isValid = false;
+            }
+            
+            // Проверка чекбоксов
+            const checkboxes = ['agreement', 'privacy', 'travel'];
+            checkboxes.forEach(checkboxId => {
+                const checkbox = document.getElementById(checkboxId);
+                if (!checkbox.checked) {
+                    checkbox.style.outline = '2px solid var(--accent-red)';
+                    isValid = false;
+                } else {
+                    checkbox.style.outline = 'none';
+                }
+            });
+            
+            return isValid;
+        }
+
+        // Отправка формы
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (validateForm()) {
+                // Показываем состояние загрузки
+                const submitBtn = document.getElementById('submitOrder');
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Бронирование...';
+                submitBtn.disabled = true;
+                
+                // Собираем данные
+                const location = locations[tourData.location];
+                tourData.firstName = document.getElementById('firstName').value;
+                tourData.lastName = document.getElementById('lastName').value;
+                tourData.email = document.getElementById('email').value;
+                tourData.phone = document.getElementById('phone').value;
+                tourData.company = document.getElementById('company').value;
+                tourData.comment = document.getElementById('comment').value;
+                
+                // Симуляция отправки
+                setTimeout(() => {
+                    // Показываем успешное сообщение
+                    document.getElementById('orderForm').style.display = 'none';
+                    
+                    // Форматируем дату
+                    const dateObj = new Date(tourData.date);
+                    const formattedDate = dateObj.toLocaleDateString('ru-RU', {
+                        weekday: 'long',
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    });
+                    
+                    // Заполняем данные в сообщении
+                    document.getElementById('tourLocation').textContent = `${location.flag} ${location.name}, ${location.country}`;
+                    document.getElementById('tourDate').textContent = formattedDate;
+                    document.getElementById('tourTime').textContent = tourData.time;
+                    document.getElementById('tourEmail').textContent = tourData.email;
+                    
+                    // Показываем сообщение об успехе
+                    document.getElementById('successMessage').style.display = 'block';
+                    document.getElementById('successMessage').classList.add('active');
+                    
+                    // Прокручиваем к сообщению
+                    document.getElementById('successMessage').scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'start' 
+                    });
+                    
+                    // Логируем данные (в реальном приложении здесь будет отправка на сервер)
+                    console.log('Данные тура:', {
+                        ...tourData,
+                        locationName: location.name,
+                        locationAddress: location.address,
+                        locationTimezone: location.timezone
+                    });
+                    
+                    // Здесь можно добавить отправку на сервер:
+                    // fetch('/api/book-tour', {
+                    //     method: 'POST',
+                    //     headers: { 'Content-Type': 'application/json' },
+                    //     body: JSON.stringify({
+                    //         ...tourData,
+                    //         locationInfo: location
+                    //     })
+                    // })
+                    
+                }, 1500);
+            }
+        });
+
+        // Добавление в календарь
+        document.getElementById('addToCalendar').addEventListener('click', function() {
+            if (tourData.date && tourData.time) {
+                const location = locations[tourData.location];
+                
+                // Форматируем дату для календаря
+                const [hours] = tourData.time.split(':');
+                const eventDate = new Date(tourData.date);
+                eventDate.setHours(parseInt(hours), 0, 0, 0);
+                
+                // Создаем событие для календаря
+                const event = {
+                    title: `Тур по дата-центру DataFort - ${location.name}`,
+                    description: `Экскурсия по дата-центру DataFort Solutions в ${location.name}.\nАдрес: ${location.address}\nПри себе иметь паспорт. Местное время: ${location.timezone}`,
+                    location: location.address,
+                    start: eventDate,
+                    end: new Date(eventDate.getTime() + 2 * 60 * 60 * 1000) // +2 часа
+                };
+                
+                // Создаем .ics файл
+                const icsContent = `
+BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+SUMMARY:${event.title}
+DESCRIPTION:${event.description}
+LOCATION:${event.location}
+DTSTART:${event.start.toISOString().replace(/[-:]/g, '').split('.')[0]}Z
+DTEND:${event.end.toISOString().replace(/[-:]/g, '').split('.')[0]}Z
+END:VEVENT
+END:VCALENDAR
+                `.trim();
+                
+                const blob = new Blob([icsContent], { type: 'text/calendar' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `Тур_DataFort_${location.name}_${tourData.date}.ics`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                alert('Файл для добавления в календарь скачан!');
+            }
+        });
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            generateLocations();
+            setupGuestCounter();
+            setupPhoneMask();
+            
+            // Слушатель для input type="date"
+            document.getElementById('visitDate').addEventListener('change', function() {
+                tourData.date = this.value;
+                
+                // Также выделяем дату в календаре
+                const selectedDate = new Date(this.value);
+                document.querySelectorAll('.calendar-day').forEach(day => {
+                    day.classList.remove('selected');
+                    if (parseInt(day.textContent) === selectedDate.getDate()) {
+                        day.classList.add('selected');
+                    }
+                });
+            });
+            
+            // Автозаполнение из URL параметров
+            const urlParams = new URLSearchParams(window.location.search);
+            const locationFromUrl = urlParams.get('location');
+            const dateFromUrl = urlParams.get('date');
+            
+            if (locationFromUrl && locations[locationFromUrl]) {
+                selectLocation(locationFromUrl);
+            }
+            
+            if (dateFromUrl && tourData.location) {
+                document.getElementById('visitDate').value = dateFromUrl;
+                tourData.date = dateFromUrl;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Консультация | DataFort</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #111827;
+            --bg-glass: rgba(30, 41, 59, 0.7);
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.3);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.05) 0%, transparent 20%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-link.active {
+            color: var(--accent-blue);
+        }
+
+        .nav-link.active:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-cyan));
+            border-radius: 2px;
+        }
+
+        .btn-account {
+            padding: 0.5rem 1.5rem;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .btn-account:hover {
+            border-color: var(--accent-blue);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 3rem 0;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Consultation Card */
+        .consultation-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .consultation-header {
+            background: linear-gradient(135deg, 
+                rgba(59, 130, 246, 0.2) 0%, 
+                rgba(139, 92, 246, 0.2) 100%);
+            padding: 2.5rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .consultation-header:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><path d="M0,0 L100,100 M100,0 L0,100" stroke="rgba(59,130,246,0.1)" stroke-width="1"/></svg>');
+            opacity: 0.3;
+        }
+
+        .consultation-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .consultation-content {
+            padding: 2.5rem;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .benefit-item {
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .benefit-icon {
+            color: var(--accent-green);
+            font-size: 1.5rem;
+            margin-top: 0.25rem;
+        }
+
+        .benefit-text h4 {
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .benefit-text p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Form Styles */
+        .form-container {
+            margin-top: 2rem;
+        }
+
+        .form-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, var(--text-primary), var(--text-secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .form-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-control::placeholder {
+            color: var(--text-muted);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .select-wrapper {
+            position: relative;
+        }
+
+        .select-wrapper select {
+            appearance: none;
+            padding-right: 2.5rem;
+        }
+
+        .select-wrapper:after {
+            content: '▼';
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .datetime-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 576px) {
+            .datetime-group {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .checkbox-label:hover {
+            color: var(--text-primary);
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent-blue);
+        }
+
+        .slider-group {
+            margin: 2rem 0;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .slider-value {
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        .slider {
+            width: 100%;
+            height: 6px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(17, 24, 39, 0.5);
+            border-radius: 3px;
+            outline: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            cursor: pointer;
+            border: 2px solid var(--text-primary);
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: white;
+            box-shadow: var(--shadow-glow);
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-icon {
+            margin-right: 10px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-bottom: 0.75rem;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .footer-link:hover {
+            color: var(--text-primary);
+        }
+
+        .footer-contact {
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        /* Success State */
+        .success-state {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 4rem 2rem;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            color: var(--accent-green);
+            margin-bottom: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .page-title {
+                font-size: 2.5rem;
+            }
+            
+            .consultation-content {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .consultation-header h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="main.html" class="logo">
+                    <i class="fas fa-server logo-icon"></i>
+                    <span class="logo-text">CloudHost</span>
+                </a>
+                
+                <nav class="nav-links">
+                    <a href="main.html" class="nav-link">Главная</a>
+                    <a href="pricing.html" class="nav-link">Тарифы</a>
+                    <a href="order.html" class="nav-link">Оформление</a>
+                    <a href="consultation.html" class="nav-link active">Консультация</a>
+                    <a href="career.html" class="nav-link">Карьера</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">Профессиональная консультация</h1>
+                <p class="page-subtitle">Подберем оптимальное решение для вашего бизнеса с индивидуальными условиями</p>
+            </div>
+            
+            <div class="consultation-card">
+                <div class="consultation-header">
+                    <h2>Персональный подбор инфраструктуры</h2>
+                    <p>Заполните форму и наш специалист свяжется с вами в выбранное время</p>
+                </div>
+                
+                <div class="consultation-content">
+                    <div class="benefits-grid">
+                        <div class="benefit-item">
+                            <i class="fas fa-chart-line benefit-icon"></i>
+                            <div class="benefit-text">
+                                <h4>Анализ нагрузки</h4>
+                                <p>Проанализируем текущую и планируемую нагрузку на ваши сервисы</p>
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-item">
+                            <i class="fas fa-calculator benefit-icon"></i>
+                            <div class="benefit-text">
+                                <h4>Расчет стоимости</h4>
+                                <p>Предложим несколько вариантов с расчетом TCO (Total Cost of Ownership)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-item">
+                            <i class="fas fa-shield-alt benefit-icon"></i>
+                            <div class="benefit-text">
+                                <h4>Безопасность</h4>
+                                <p>Оценим требования безопасности и предложим соответствующие решения</p>
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-item">
+                            <i class="fas fa-rocket benefit-icon"></i>
+                            <div class="benefit-text">
+                                <h4>Масштабирование</h4>
+                                <p>Спроектируем архитектуру с учетом будущего роста бизнеса</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-container">
+                        <h3 class="form-title">Запись на консультацию</h3>
+                        <p class="form-subtitle">Заполните данные и выберите удобное время для звонка</p>
+                        
+                        <form id="consultationForm">
+                            <div class="form-group">
+                                <label class="form-label">Контактные данные *</label>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                                    <input type="text" class="form-control" placeholder="Имя" required>
+                                    <input type="text" class="form-control" placeholder="Фамилия" required>
+                                </div>
+                                <input type="email" class="form-control" placeholder="Email *" required style="margin-bottom: 1rem;">
+                                <input type="tel" class="form-control" placeholder="Телефон *" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Название компании</label>
+                                <input type="text" class="form-control" placeholder="Название вашей компании (если есть)">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Сфера деятельности *</label>
+                                <div class="select-wrapper">
+                                    <select class="form-control" required>
+                                        <option value="" disabled selected>Выберите сферу деятельности</option>
+                                        <option value="ecommerce">Электронная коммерция</option>
+                                        <option value="media">Медиа и развлечения</option>
+                                        <option value="fintech">Финтех и банкинг</option>
+                                        <option value="gaming">Игровая индустрия</option>
+                                        <option value="saas">SaaS решения</option>
+                                        <option value="education">Образование</option>
+                                        <option value="healthcare">Здравоохранение</option>
+                                        <option value="other">Другое</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Текущая инфраструктура</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="infrastructure" value="vps"> VPS/Виртуальные серверы
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="infrastructure" value="dedicated"> Выделенные серверы
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="infrastructure" value="cloud"> Облачные решения
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="infrastructure" value="colocation"> Колокация
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="infrastructure" value="none"> Нет текущей инфраструктуры
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group slider-group">
+                                <div class="slider-header">
+                                    <label class="form-label">Ежемесячный бюджет, $</label>
+                                    <span class="slider-value" id="budgetValue">1000</span>
+                                </div>
+                                <input type="range" min="100" max="10000" step="100" value="1000" class="slider" id="budgetSlider">
+                                <div class="slider-labels">
+                                    <span>100</span>
+                                    <span>10000+</span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Ключевые требования *</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="requirements" value="highload" required> Высокая производительность
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="requirements" value="security"> Максимальная безопасность
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="requirements" value="scalability"> Легкое масштабирование
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="requirements" value="reliability"> Высокая доступность (99.9%+)
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="requirements" value="backup"> Резервное копирование
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="requirements" value="support"> 24/7 техподдержка
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Предпочитаемое время консультации *</label>
+                                <div class="datetime-group">
+                                    <div>
+                                        <label class="form-label">Дата</label>
+                                        <input type="date" class="form-control" id="consultationDate" required>
+                                    </div>
+                                    <div>
+                                        <label class="form-label">Время</label>
+                                        <div class="select-wrapper">
+                                            <select class="form-control" id="consultationTime" required>
+                                                <option value="" disabled selected>Выберите время</option>
+                                                <option value="09:00">09:00 - 10:00</option>
+                                                <option value="10:00">10:00 - 11:00</option>
+                                                <option value="11:00">11:00 - 12:00</option>
+                                                <option value="12:00">12:00 - 13:00</option>
+                                                <option value="14:00">14:00 - 15:00</option>
+                                                <option value="15:00">15:00 - 16:00</option>
+                                                <option value="16:00">16:00 - 17:00</option>
+                                                <option value="17:00">17:00 - 18:00</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Дополнительная информация</label>
+                                <textarea class="form-control" placeholder="Опишите ваши задачи, текущие проблемы, особенности проекта..."></textarea>
+                            </div>
+                            
+                            <div class="form-group" style="margin-top: 2rem;">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-calendar-check btn-icon"></i>
+                                    Записаться на консультацию
+                                </button>
+                            </div>
+                            
+                            <p style="text-align: center; color: var(--text-muted); font-size: 0.875rem; margin-top: 1.5rem;">
+                                Консультация проводится бесплатно. Наш специалист свяжется с вами в выбранное время.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h3 class="footer-title">CloudHost</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Высокопроизводительная облачная инфраструктура для бизнеса</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="#" style="color: var(--text-secondary); font-size: 1.2rem; transition: var(--transition);">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="#" style="color: var(--text-secondary); font-size: 1.2rem; transition: var(--transition);">
+                            <i class="fab fa-vk"></i>
+                        </a>
+                        <a href="#" style="color: var(--text-secondary); font-size: 1.2rem; transition: var(--transition);">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">Услуги</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Облачный хостинг</a></li>
+                        <li><a href="#" class="footer-link">Выделенные серверы</a></li>
+                        <li><a href="#" class="footer-link">DDoS защита</a></li>
+                        <li><a href="#" class="footer-link">Резервное копирование</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">Поддержка</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Техническая поддержка</a></li>
+                        <li><a href="#" class="footer-link">База знаний</a></li>
+                        <li><a href="#" class="footer-link">Сообщить о проблеме</a></li>
+                        <li><a href="#" class="footer-link">Статус серверов</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">Контакты</h3>
+                    <div class="footer-contact">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Москва, ул. Технологическая, 42</span>
+                    </div>
+                    <div class="footer-contact">
+                        <i class="fas fa-phone"></i>
+                        <span>+7 (999) 123-45-67</span>
+                    </div>
+                    <div class="footer-contact">
+                        <i class="fas fa-envelope"></i>
+                        <span>consult@cloudhost.ru</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 CloudHost. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Бюджетный слайдер
+        const budgetSlider = document.getElementById('budgetSlider');
+        const budgetValue = document.getElementById('budgetValue');
+        
+        budgetSlider.addEventListener('input', function() {
+            const value = this.value;
+            budgetValue.textContent = value;
+            
+            // Плавное изменение цвета
+            const percent = (value - 100) / (10000 - 100) * 100;
+            budgetValue.style.color = `hsl(${percent * 0.3 + 180}, 70%, 60%)`;
+        });
+        
+        // Установка минимальной даты (сегодня + 1 день)
+        const today = new Date();
+        const tomorrow = new Date(today);
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        
+        const dateInput = document.getElementById('consultationDate');
+        dateInput.min = tomorrow.toISOString().split('T')[0];
+        
+        // Максимальная дата (через 3 месяца)
+        const maxDate = new Date(today);
+        maxDate.setMonth(maxDate.getMonth() + 3);
+        dateInput.max = maxDate.toISOString().split('T')[0];
+        
+        // Обработка формы
+        document.getElementById('consultationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const consultationData = {
+                name: formData.get('name') || this.querySelector('input[placeholder="Имя"]').value + ' ' + 
+                       this.querySelector('input[placeholder="Фамилия"]').value,
+                email: this.querySelector('input[type="email"]').value,
+                phone: this.querySelector('input[type="tel"]').value,
+                company: this.querySelector('input[placeholder="Название вашей компании"]').value,
+                industry: this.querySelector('select').value,
+                budget: budgetSlider.value,
+                date: dateInput.value,
+                time: document.getElementById('consultationTime').value,
+                timestamp: new Date().toISOString(),
+                requestId: 'CONS-' + Date.now().toString().slice(-6) + '-' + 
+                         Math.random().toString(36).substr(2, 5).toUpperCase()
+            };
+            
+            // Сохраняем запрос
+            const consultations = JSON.parse(localStorage.getItem('consultations') || '[]');
+            consultations.push(consultationData);
+            localStorage.setItem('consultations', JSON.stringify(consultationData));
+            
+            // Показываем успех
+            const formContainer = document.querySelector('.form-container');
+            formContainer.innerHTML = `
+                <div class="success-state" style="background: transparent; border: none; padding: 2rem 0;">
+                    <div class="success-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h2 style="font-size: 2rem; margin-bottom: 1rem; color: var(--text-primary);">Запись подтверждена!</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 1.1rem;">
+                        Ваша заявка на консультацию принята. Мы свяжемся с вами в указанное время.
+                    </p>
+                    
+                    <div style="background: rgba(30, 41, 59, 0.5); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0; text-align: left;">
+                        <h3 style="margin-bottom: 1rem; font-weight: 600; color: var(--text-primary);">Детали записи:</h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                            <div style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">ID запроса:</strong> ${consultationData.requestId}</div>
+                            <div style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">Дата:</strong> ${new Date(consultationData.date).toLocaleDateString('ru-RU')}</div>
+                            <div style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">Время:</strong> ${consultationData.time}</div>
+                            <div style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">Бюджет:</strong> $${consultationData.budget}/мес</div>
+                        </div>
+                    </div>
+                    
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                        <i class="fas fa-info-circle" style="color: var(--accent-blue); margin-right: 8px;"></i>
+                        За 30 минут до консультации вы получите напоминание на email
+                    </p>
+                    
+                    <button onclick="window.location.href='index.html'" class="btn btn-primary" style="width: auto;">
+                        <i class="fas fa-home btn-icon"></i> На главную
+                    </button>
+                </div>
+            `;
+        });
+        
+        // Динамическое изменение доступного времени в зависимости от дня недели
+        dateInput.addEventListener('change', function() {
+            const selectedDate = new Date(this.value);
+            const dayOfWeek = selectedDate.getDay(); // 0 - воскресенье, 6 - суббота
+            
+            const timeSelect = document.getElementById('consultationTime');
+            const currentOptions = timeSelect.innerHTML;
+            
+            // Если выходной, показываем только утренние часы
+            if (dayOfWeek === 0 || dayOfWeek === 6) {
+                timeSelect.innerHTML = `
+                    <option value="" disabled selected>Выберите время (выходной день)</option>
+                    <option value="10:00">10:00 - 11:00</option>
+                    <option value="11:00">11:00 - 12:00</option>
+                    <option value="12:00">12:00 - 13:00</option>
+                `;
+            } else {
+                timeSelect.innerHTML = currentOptions;
+            }
+        });
+    </script>
+</body>
+</html>

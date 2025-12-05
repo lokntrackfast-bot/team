@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поддержка | DataFort</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #111827;
+            --bg-glass: rgba(30, 41, 59, 0.7);
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --accent-orange: #f97316;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.3);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.05) 0%, transparent 20%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-link.active {
+            color: var(--accent-blue);
+        }
+
+        .nav-link.active:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-cyan));
+            border-radius: 2px;
+        }
+
+        .btn-account {
+            padding: 0.5rem 1.5rem;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .btn-account:hover {
+            border-color: var(--accent-blue);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 3rem 0;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Support Grid */
+        .support-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (max-width: 992px) {
+            .support-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Support Info */
+        .support-info {
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .info-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .info-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .info-header p {
+            color: var(--text-secondary);
+        }
+
+        .contact-methods {
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            border-color: var(--accent-blue);
+            transform: translateX(5px);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .contact-phone .contact-icon {
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--accent-blue);
+        }
+
+        .contact-email .contact-icon {
+            background: rgba(6, 182, 212, 0.2);
+            color: var(--accent-cyan);
+        }
+
+        .contact-chat .contact-icon {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--accent-green);
+        }
+
+        .contact-content h4 {
+            margin-bottom: 0.25rem;
+            color: var(--text-primary);
+        }
+
+        .contact-content p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .contact-content .contact-value {
+            color: var(--accent-cyan);
+            font-weight: 600;
+            margin-top: 0.25rem;
+        }
+
+        .hours-info {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .hours-info h4 {
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hours-info h4 i {
+            color: var(--accent-orange);
+        }
+
+        .hours-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .hours-table tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .hours-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .hours-table td {
+            padding: 0.75rem 0;
+            color: var(--text-secondary);
+        }
+
+        .hours-table td:first-child {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        /* Support Form */
+        .support-form {
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .form-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .form-header p {
+            color: var(--text-secondary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-control::placeholder {
+            color: var(--text-muted);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .select-wrapper {
+            position: relative;
+        }
+
+        .select-wrapper select {
+            appearance: none;
+            padding-right: 2.5rem;
+        }
+
+        .select-wrapper:after {
+            content: '▼';
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .priority-badges {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .priority-badge {
+            flex: 1;
+            padding: 0.75rem;
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .priority-badge:hover {
+            border-color: var(--accent-blue);
+        }
+
+        .priority-badge.selected {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: var(--accent-blue);
+        }
+
+        .priority-badge.low {
+            border-left: 4px solid var(--accent-green);
+        }
+
+        .priority-badge.medium {
+            border-left: 4px solid var(--accent-orange);
+        }
+
+        .priority-badge.high {
+            border-left: 4px solid #ef4444;
+        }
+
+        .priority-badge.critical {
+            border-left: 4px solid #dc2626;
+        }
+
+        .priority-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .priority-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* File Upload */
+        .file-upload {
+            position: relative;
+            margin: 1rem 0;
+        }
+
+        .file-input {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 100%;
+            opacity: 0;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .file-label {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: rgba(17, 24, 39, 0.5);
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .file-label:hover {
+            border-color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .file-label i {
+            font-size: 1.5rem;
+            color: var(--accent-blue);
+        }
+
+        .file-info {
+            flex: 1;
+        }
+
+        .file-name {
+            display: block;
+            color: var(--text-primary);
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .file-hint {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .file-size {
+            color: var(--accent-cyan);
+            font-size: 0.875rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: white;
+            box-shadow: var(--shadow-glow);
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-icon {
+            margin-right: 10px;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-top: 3rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .faq-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .faq-header h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .faq-header p {
+            color: var(--text-secondary);
+        }
+
+        .faq-list {
+            list-style: none;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-item.active {
+            border-color: var(--accent-blue);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            background: rgba(17, 24, 39, 0.5);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            background: rgba(30, 41, 59, 0.5);
+        }
+
+        .faq-question h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .faq-toggle {
+            color: var(--accent-blue);
+            transition: var(--transition);
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 1.5rem;
+            max-height: 500px;
+            border-top: 1px solid var(--border-color);
+            background: rgba(17, 24, 39, 0.3);
+        }
+
+        .faq-answer p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .faq-answer p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Success State */
+        .success-state {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 4rem 2rem;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            color: var(--accent-green);
+            margin-bottom: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-bottom: 0.75rem;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .footer-link:hover {
+            color: var(--text-primary);
+        }
+
+        .footer-contact {
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .page-title {
+                font-size: 2.5rem;
+            }
+            
+            .priority-badges {
+                flex-wrap: wrap;
+            }
+            
+            .priority-badge {
+                min-width: calc(50% - 0.5rem);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .priority-badge {
+                min-width: 100%;
+            }
+            
+            .contact-item {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="main.html" class="logo">
+                    <i class="fas fa-server logo-icon"></i>
+                    <span class="logo-text">CloudHost</span>
+                </a>
+                
+                <nav class="nav-links">
+                    <a href="main.html" class="nav-link">Главная</a>
+                    <a href="pricing.html" class="nav-link">Тарифы</a>
+                    <a href="consultation.html" class="nav-link">Консультация</a>
+                    <a href="career.html" class="nav-link">Карьера</a>
+                    <a href="support.html" class="nav-link active">Поддержка</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">Служба поддержки</h1>
+                <p class="page-subtitle">Мы всегда готовы помочь вам решить любые вопросы и проблемы</p>
+            </div>
+            
+            <div class="support-grid">
+                <!-- Левая колонка: Контактная информация -->
+                <div class="support-info">
+                    <div class="info-header">
+                        <h2>Свяжитесь с нами</h2>
+                        <p>Выберите удобный способ связи или воспользуйтесь формой обратной связи</p>
+                    </div>
+                    
+                    <div class="contact-methods">
+                        <div class="contact-item contact-phone">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-content">
+                                <h4>Телефон поддержки</h4>
+                                <p>Круглосуточная техническая поддержка</p>
+                                <div class="contact-value">+7 (800) 555-35-35</div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item contact-email">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-content">
+                                <h4>Электронная почта</h4>
+                                <p>Отправьте нам письмо с описанием проблемы</p>
+                                <div class="contact-value">support@cloudhost.ru</div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item contact-chat">
+                            <div class="contact-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div class="contact-content">
+                                <h4>Онлайн-чат</h4>
+                                <p>Быстрая помощь через мессенджеры</p>
+                                <div class="contact-value">Доступен в личном кабинете</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="hours-info">
+                        <h4><i class="fas fa-clock"></i> Часы работы поддержки</h4>
+                        <table class="hours-table">
+                            <tr>
+                                <td>Техническая поддержка</td>
+                                <td style="color: var(--accent-green); font-weight: 600;">24/7</td>
+                            </tr>
+                            <tr>
+                                <td>Консультации по тарифам</td>
+                                <td>Пн-Пт: 09:00-20:00</td>
+                            </tr>
+                            <tr>
+                                <td>Финансовые вопросы</td>
+                                <td>Пн-Пт: 10:00-18:00</td>
+                            </tr>
+                            <tr>
+                                <td>Срочные обращения</td>
+                                <td style="color: var(--accent-orange); font-weight: 600;">Круглосуточно</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Правая колонка: Форма обращения -->
+                <div class="support-form">
+                    <div class="form-header">
+                        <h2>Форма обращения</h2>
+                        <p>Заполните форму, и мы свяжемся с вами в ближайшее время</p>
+                    </div>
+                    
+                    <form id="supportForm">
+                        <div class="form-group">
+                            <label class="form-label">Контактные данные *</label>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                                <input type="text" class="form-control" placeholder="Имя" required>
+                                <input type="email" class="form-control" placeholder="Email" required>
+                            </div>
+                            <input type="tel" class="form-control" placeholder="Телефон (необязательно)">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Категория проблемы *</label>
+                            <div class="select-wrapper">
+                                <select class="form-control" required>
+                                    <option value="" disabled selected>Выберите категорию</option>
+                                    <option value="technical">Технические проблемы</option>
+                                    <option value="billing">Финансовые вопросы</option>
+                                    <option value="account">Проблемы с аккаунтом</option>
+                                    <option value="performance">Низкая производительность</option>
+                                    <option value="security">Вопросы безопасности</option>
+                                    <option value="other">Другое</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Приоритет обращения</label>
+                            <div class="priority-badges">
+                                <div class="priority-badge low" data-priority="low">
+                                    <div class="priority-name">Низкий</div>
+                                    <div class="priority-desc">Общий вопрос</div>
+                                </div>
+                                <div class="priority-badge medium selected" data-priority="medium">
+                                    <div class="priority-name">Средний</div>
+                                    <div class="priority-desc">Проблема с работой</div>
+                                </div>
+                                <div class="priority-badge high" data-priority="high">
+                                    <div class="priority-name">Высокий</div>
+                                    <div class="priority-desc">Серьезная проблема</div>
+                                </div>
+                                <div class="priority-badge critical" data-priority="critical">
+                                    <div class="priority-name">Критичный</div>
+                                    <div class="priority-desc">Система не работает</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Описание проблемы *</label>
+                            <textarea class="form-control" placeholder="Подробно опишите вашу проблему, укажите домен или IP сервера, время возникновения проблемы..." required></textarea>
+                            <p style="color: var(--text-muted); font-size: 0.875rem; margin-top: 0.5rem;">
+                                Чем подробнее вы опишете проблему, тем быстрее мы сможем помочь
+                            </p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Прикрепите файлы (необязательно)</label>
+                            <div class="file-upload">
+                                <input type="file" class="file-input" id="supportFile" accept=".jpg,.jpeg,.png,.pdf,.txt,.log">
+                                <label for="supportFile" class="file-label" id="fileLabel">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <div class="file-info">
+                                        <span class="file-name" id="fileName">Нажмите для выбора файла</span>
+                                        <span class="file-hint">JPG, PNG, PDF, TXT, LOG (макс. 10 MB)</span>
+                                    </div>
+                                    <span class="file-size" id="fileSize"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Как с вами связаться? *</label>
+                            <div style="display: flex; gap: 1rem;">
+                                <label style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); cursor: pointer;">
+                                    <input type="radio" name="contact-method" value="email" checked required>
+                                    <span>Email</span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); cursor: pointer;">
+                                    <input type="radio" name="contact-method" value="phone">
+                                    <span>Телефон</span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); cursor: pointer;">
+                                    <input type="radio" name="contact-method" value="both">
+                                    <span>Оба способа</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group" style="margin-top: 2rem;">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane btn-icon"></i>
+                                Отправить обращение
+                            </button>
+                        </div>
+                        
+                        <p style="text-align: center; color: var(--text-muted); font-size: 0.875rem; margin-top: 1.5rem;">
+                            Среднее время ответа: <strong style="color: var(--accent-cyan);">15 минут</strong> для критичных проблем, <strong style="color: var(--accent-green);">2 часа</strong> для обычных обращений
+                        </p>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- FAQ Section -->
+            <div class="faq-section">
+                <div class="faq-header">
+                    <h2>Частые вопросы</h2>
+                    <p>Ответы на наиболее популярные вопросы от наших клиентов</p>
+                </div>
+                
+                <ul class="faq-list">
+                    <li class="faq-item active">
+                        <div class="faq-question">
+                            <h3>Как быстро отвечает поддержка?</h3>
+                            <i class="fas fa-chevron-down faq-toggle"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Время ответа зависит от приоритета обращения:</p>
+                            <p><strong>Критичные проблемы</strong> (сервер не отвечает) - до 15 минут</p>
+                            <p><strong>Высокий приоритет</strong> (серьезные проблемы с работой) - до 1 часа</p>
+                            <p><strong>Средний приоритет</strong> (вопросы по работе сервиса) - до 2 часов</p>
+                            <p><strong>Низкий приоритет</strong> (общие вопросы) - до 24 часов</p>
+                        </div>
+                    </li>
+                    
+                    <li class="faq-item">
+                        <div class="faq-question">
+                            <h3>Как отследить статус моего обращения?</h3>
+                            <i class="fas fa-chevron-down faq-toggle"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Все обращения регистрируются в системе тикетов. После отправки формы вы получите номер тикета по email. Вы можете отслеживать статус обращения:</p>
+                            <p>1. В личном кабинете в разделе "Мои обращения"</p>
+                            <p>2. По номеру тикета через специальную форму на сайте</p>
+                            <p>3. Получая email-уведомления при обновлении статуса</p>
+                        </div>
+                    </li>
+                    
+                    <li class="faq-item">
+                        <div class="faq-question">
+                            <h3>Можно ли получить срочную консультацию по телефону?</h3>
+                            <i class="fas fa-chevron-down faq-toggle"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Да, для клиентов бизнес-тарифов доступна горячая линия с приоритетным обслуживанием:</p>
+                            <p><strong>Базовый тариф:</strong> Телефонная поддержка в рабочее время (Пн-Пт 9:00-20:00)</p>
+                            <p><strong>Бизнес тариф:</strong> Круглосуточная телефонная поддержка с приоритетом 15 минут</p>
+                            <p>При звонке подготовьте номер вашего аккаунта или домена для быстрой идентификации.</p>
+                        </div>
+                    </li>
+                    
+                    <li class="faq-item">
+                        <div class="faq-question">
+                            <h3>Какие файлы можно прикреплять к обращению?</h3>
+                            <i class="fas fa-chevron-down faq-toggle"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Вы можете прикреплять файлы, которые помогут нам быстрее решить вашу проблему:</p>
+                            <p><strong>Логи и отчеты:</strong> TXT, LOG файлы (макс. 10 MB)</p>
+                            <p><strong>Скриншоты:</strong> JPG, PNG изображения проблем</p>
+                            <p><strong>Документы:</strong> PDF файлы с описанием</p>
+                            <p><strong>Конфигурации:</strong> Конфигурационные файлы серверов</p>
+                            <p>Не прикрепляйте исполняемые файлы (EXE, BAT) и архивы с паролями.</p>
+                        </div>
+                    </li>
+                    
+                    <li class="faq-item">
+                        <div class="faq-question">
+                            <h3>Что делать, если проблема требует срочного решения?</h3>
+                            <i class="fas fa-chevron-down faq-toggle"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Для срочных проблем рекомендуем:</p>
+                            <p>1. Выберите приоритет "Критичный" в форме обращения</p>
+                            <p>2. Укажите в описании "СРОЧНО" и кратко опишите проблему</p>
+                            <p>3. Приложите все возможные логи и скриншоты</p>
+                            <p>4. Позвоните на горячую линию +7 (800) 555-35-35 и сообщите номер тикета</p>
+                            <p>Для бизнес-клиентов доступен выделенный инженер поддержки.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h3 class="footer-title">CloudHost</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Высокопроизводительная облачная инфраструктура для бизнеса</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="#" style="color: var(--text-secondary); font-size: 1.2rem; transition: var(--transition);">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="#" style="color: var(--text-secondary); font-size: 1.2rem; transition: var(--transition);">
+                            <i class="fab fa-vk"></i>
+                        </a>
+                        <a href="#" style="color: var(--text-secondary); font-size: 1.2rem; transition: var(--transition);">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">Поддержка</h3>
+                    <ul class="footer-links">
+                        <li><a href="support.html" class="footer-link">Отправить обращение</a></li>
+                        <li><a href="baseknow.html" class="footer-link">База знаний</a></li>
+                        <li><a href="#" class="footer-link">Сообщить о проблеме</a></li>
+                        <li><a href="#" class="footer-link">Статус сервисов</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">Ресурсы</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Документация</a></li>
+                        <li><a href="#" class="footer-link">API</a></li>
+                        <li><a href="#" class="footer-link">Блог</a></li>
+                        <li><a href="#" class="footer-link">Новости</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">Контакты</h3>
+                    <div class="footer-contact">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Москва, ул. Технологическая, 42</span>
+                    </div>
+                    <div class="footer-contact">
+                        <i class="fas fa-phone"></i>
+                        <span>+7 (800) 555-35-35</span>
+                    </div>
+                    <div class="footer-contact">
+                        <i class="fas fa-envelope"></i>
+                        <span>support@cloudhost.ru</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 CloudHost. Все права защищены. Среднее время ответа поддержки: 15 минут</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Обработка приоритетов
+        document.querySelectorAll('.priority-badge').forEach(badge => {
+            badge.addEventListener('click', function() {
+                document.querySelectorAll('.priority-badge').forEach(b => b.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // Обработка загрузки файла
+        const fileInput = document.getElementById('supportFile');
+        const fileName = document.getElementById('fileName');
+        const fileSize = document.getElementById('fileSize');
+        const fileLabel = document.getElementById('fileLabel');
+
+        fileInput.addEventListener('change', function(e) {
+            if (this.files && this.files[0]) {
+                const file = this.files[0];
+                const fileSizeMB = (file.size / (1024 * 1024)).toFixed(2);
+                
+                // Проверка размера файла
+                if (file.size > 10 * 1024 * 1024) {
+                    alert('Файл слишком большой. Максимальный размер — 10 MB.');
+                    this.value = '';
+                    fileName.textContent = 'Нажмите для выбора файла';
+                    fileSize.textContent = '';
+                    return;
+                }
+                
+                // Проверка типа файла
+                const allowedTypes = ['image/jpeg', 'image/png', 'application/pdf', 'text/plain', 'text/x-log'];
+                const fileExtension = file.name.split('.').pop().toLowerCase();
+                const allowedExtensions = ['jpg', 'jpeg', 'png', 'pdf', 'txt', 'log'];
+                
+                if (!allowedTypes.includes(file.type) && !allowedExtensions.includes(fileExtension)) {
+                    alert('Пожалуйста, загрузите файл в формате JPG, PNG, PDF, TXT или LOG.');
+                    this.value = '';
+                    fileName.textContent = 'Нажмите для выбора файла';
+                    fileSize.textContent = '';
+                    return;
+                }
+                
+                fileName.textContent = file.name;
+                fileSize.textContent = `${fileSizeMB} MB`;
+                
+                // Визуальная обратная связь
+                fileLabel.style.borderColor = 'var(--accent-green)';
+                fileLabel.style.background = 'rgba(16, 185, 129, 0.05)';
+                
+                // Сброс стиля через 2 секунды
+                setTimeout(() => {
+                    fileLabel.style.borderColor = '';
+                    fileLabel.style.background = '';
+                }, 2000);
+            }
+        });
+
+        // Drag & Drop для файла
+        fileLabel.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            this.style.borderColor = 'var(--accent-blue)';
+            this.style.background = 'rgba(59, 130, 246, 0.05)';
+        });
+
+        fileLabel.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            this.style.borderColor = '';
+            this.style.background = '';
+        });
+
+        fileLabel.addEventListener('drop', function(e) {
+            e.preventDefault();
+            this.style.borderColor = '';
+            this.style.background = '';
+            
+            if (e.dataTransfer.files.length) {
+                fileInput.files = e.dataTransfer.files;
+                const event = new Event('change', { bubbles: true });
+                fileInput.dispatchEvent(event);
+            }
+        });
+
+        // Обработка FAQ
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                const item = this.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                // Закрываем все FAQ
+                document.querySelectorAll('.faq-item').forEach(faq => {
+                    faq.classList.remove('active');
+                });
+                
+                // Открываем текущий, если он был закрыт
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Обработка формы поддержки
+        document.getElementById('supportForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const supportData = {
+                name: this.querySelector('input[placeholder="Имя"]').value,
+                email: this.querySelector('input[type="email"]').value,
+                phone: this.querySelector('input[type="tel"]').value,
+                category: this.querySelector('select').value,
+                priority: document.querySelector('.priority-badge.selected')?.dataset.priority || 'medium',
+                description: this.querySelector('textarea').value,
+                contactMethod: this.querySelector('input[name="contact-method"]:checked').value,
+                file: fileInput.files[0]?.name || null,
+                timestamp: new Date().toISOString(),
+                ticketId: 'TICKET-' + Date.now().toString().slice(-6) + '-' + 
+                         Math.random().toString(36).substr(2, 5).toUpperCase()
+            };
+            
+            // Сохраняем обращение
+            const tickets = JSON.parse(localStorage.getItem('supportTickets') || '[]');
+            tickets.push(supportData);
+            localStorage.setItem('supportTickets', JSON.stringify(tickets));
+            
+            // Показываем успех
+            const formContainer = document.querySelector('.form-container');
+            formContainer.innerHTML = `
+                <div class="success-state" style="background: transparent; border: none; padding: 2rem 0;">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2 style="font-size: 2rem; margin-bottom: 1rem; color: var(--text-primary);">Обращение отправлено!</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 1.1rem;">
+                        Ваше обращение зарегистрировано в системе. Мы свяжемся с вами в ближайшее время.
+                    </p>
+                    
+                    <div style="background: rgba(30, 41, 59, 0.5); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0; text-align: left;">
+                        <h3 style="margin-bottom: 1rem; font-weight: 600; color: var(--text-primary);">Детали обращения:</h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                            <div style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">Номер тикета:</strong> ${supportData.ticketId}</div>
+                            <div style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">Приоритет:</strong> ${supportData.priority === 'critical' ? 'Критичный' : supportData.priority === 'high' ? 'Высокий' : supportData.priority === 'medium' ? 'Средний' : 'Низкий'}</div>
+                            <div style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">Время:</strong> ${new Date().toLocaleTimeString('ru-RU', {hour: '2-digit', minute:'2-digit'})}</div>
+                            <div style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">Статус:</strong> <span style="color: var(--accent-orange);">В обработке</span></div>
+                        </div>
+                    </div>
+                    
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                        <i class="fas fa-info-circle" style="color: var(--accent-blue); margin-right: 8px;"></i>
+                        Вы можете отслеживать статус обращения в личном кабинете или по номеру тикета
+                    </p>
+                    
+                    <div style="display: flex; gap: 1rem; justify-content: center;">
+                        <button onclick="window.location.href='index.html'" class="btn btn-primary" style="width: auto;">
+                            <i class="fas fa-home btn-icon"></i> На главную
+                        </button>
+                        <button onclick="location.reload()" style="padding: 1rem 2rem; background: rgba(30, 41, 59, 0.5); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-primary); cursor: pointer; transition: var(--transition);">
+                            <i class="fas fa-plus btn-icon"></i> Новое обращение
+                        </button>
+                    </div>
+                </div>
+            `;
+        });
+
+        // Валидация email
+        const emailInput = document.querySelector('input[type="email"]');
+        emailInput.addEventListener('blur', function() {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(this.value) && this.value !== '') {
+                this.style.borderColor = '#ef4444';
+                this.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.1)';
+            } else {
+                this.style.borderColor = '';
+                this.style.boxShadow = '';
+            }
+        });
+
+        // Автоматическое определение приоритета по тексту
+        const textarea = document.querySelector('textarea');
+        textarea.addEventListener('input', function() {
+            const text = this.value.toLowerCase();
+            const priorityBadges = document.querySelectorAll('.priority-badge');
+            
+            // Сброс всех выделений
+            priorityBadges.forEach(badge => badge.classList.remove('selected'));
+            
+            // Определение приоритета по ключевым словам
+            if (text.includes('не работает') || text.includes('полностью недоступен') || text.includes('авария')) {
+                document.querySelector('.priority-badge.critical').classList.add('selected');
+            } else if (text.includes('ошибка') || text.includes('проблема') || text.includes('не могу')) {
+                document.querySelector('.priority-badge.high').classList.add('selected');
+            } else if (text.includes('вопрос') || text.includes('уточнить') || text.includes('помощь')) {
+                document.querySelector('.priority-badge.medium').classList.add('selected');
+            } else {
+                document.querySelector('.priority-badge.medium').classList.add('selected');
+            }
+        });
+    </script>
+</body>
+</html>
